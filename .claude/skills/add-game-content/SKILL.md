@@ -18,6 +18,7 @@ Read `design/gdd/game-pillars.md` and the design document that owns this kind of
 
 - Which pillar does it serve?
 - What choice does it give the player that they do not have now?
+- Which need does it meet, and what is its catch compared with the other ways to meet that need?
 - What does it cost, and who produces that?
 - For a good: does it have at least two uses, or is it needed to live?
 - Which milestone is it for? If later than the current one, say so and suggest waiting.
@@ -33,7 +34,8 @@ change. Get approval for the whole set before writing.
 
 ## 3. Make the Changes, in This Order
 
-1. **Design:** the row in the owning document, and any document its Dependencies name.
+1. **Design:** the row in the owning document, for a building also its way in
+   `settlement-growth.md` and what its site score looks for, and any document its Dependencies name.
 2. **Registry:** `design/registry/entities.yaml`, if two or more documents mention it.
 3. **Test:** a failing test for its rule, using the numbers in the design row.
 4. **Data:** its entry in `assets/data/`. Code changes only if the rule itself is new.

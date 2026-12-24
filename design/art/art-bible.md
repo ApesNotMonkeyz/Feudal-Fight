@@ -1,6 +1,6 @@
 # Art Bible: Feudal Fight
 
-> **Status**: Draft
+> **Status**: Approved, except sizes marked *(test)*
 > **Owned By**: art-director
 > **Last Updated**: 2026-12-24
 > **Decided by the user**: 2D pixel art, isometric diamond tiles, four views, simple animation
@@ -54,6 +54,8 @@ strongest colour.
 ## 6. Environment Design Language
 
 - North European timber, thatch, fieldstone. Invented place, no real heraldry.
+- The village arranges itself, so every building must look right beside any other, with its door on
+  any side. Path pieces must join in all directions. Field edges follow uneven shapes.
 - Ground tiles have 3 or 4 variants to break repetition. Clutter only where people work.
 - Wealth and trouble are shown by props (stacks, racks, carts), added as separate sprites.
 

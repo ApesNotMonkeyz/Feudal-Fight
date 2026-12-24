@@ -1,6 +1,6 @@
 # Households
 
-> **Status**: In Review
+> **Status**: Approved
 > **Author**: Claude, for the user
 > **Last Updated**: 2026-12-24
 > **Implements Pillar**: 1 and 3
@@ -25,7 +25,8 @@ These are families you know by name. Losing one hurts.
 1. A household has a surname, 2 to 6 members, and up to 2 **workers**. Milestone 1 starts with
    5 households of 4 members and 2 workers: 20 people, 10 workers.
 2. Each household needs a home. Homeless households have wellbeing capped at 40.
-3. Workers are assigned to workplaces. An unassigned worker helps to build and haul.
+3. The player sets how many workers each kind of work gets, not who goes. The village sends those
+   who live nearest. A worker without other work helps to build and haul.
 4. Every day each member eats 1 **food** from the realm's stores, and each household burns fuel
    as the season demands.
 5. Shortage is shared. If stores cannot cover everybody, every household gets the same share.
@@ -68,7 +69,7 @@ These are families you know by name. Losing one hurts.
 ## Edge Cases
 
 - **Exactly enough food for some:** still shared equally; nobody is fully fed.
-- **A worker's workplace is demolished:** the worker becomes unassigned the same day.
+- **A worker's workplace is given up:** the worker becomes unassigned the same day.
 - **Household ends with goods owed to it:** nothing is owed; stores belong to the realm.
 - **Last household leaves or ends:** the realm falls. For the player this is a loss.
 - **No child or arrival can push a household above 6 members or a home above 1 household.**
@@ -76,7 +77,8 @@ These are families you know by name. Losing one hurts.
 ## Dependencies
 
 - Depends on: `time-and-seasons.md` (daily order, fuel need, severity), `world-map.md` (travel).
-- Uses: `farming-and-food.md` (food), `buildings-and-production.md` (homes, fuel, jobs).
+- Uses: `farming-and-food.md` (food), `buildings-and-production.md` (homes, fuel, jobs),
+  `settlement-growth.md` (where homes stand).
 - Used by: later Military (soldiers), Feudal Order (labour dues), Rival Lords.
 
 ## Tuning Knobs

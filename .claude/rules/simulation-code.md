@@ -15,6 +15,8 @@ Source: `docs/architecture/adr-0001-simulation-separate-from-view.md` and
 - State changes ONLY through a `Command` or inside the tick. Rival lords send the same commands
   as the player and read only `RealmView`
 - Rival lords record the reason for each major decision
+- No command names a tile for a building, field or path. The simulation chooses the site
+  (`design/gdd/settlement-growth.md`)
 - Randomness ONLY from generators stored in `WorldState`. No `randi()`, `randf()` or `shuffle()`
 - Loop over ids in sorted order wherever the order can change a result
 - Goods are whole numbers in thousandths of a unit, moved ONLY through the transfer function.

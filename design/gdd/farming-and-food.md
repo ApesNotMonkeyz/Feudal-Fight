@@ -1,6 +1,6 @@
 # Farming and Food
 
-> **Status**: In Review
+> **Status**: Approved
 > **Author**: Claude, for the user
 > **Last Updated**: 2026-12-24
 > **Implements Pillar**: 1 and 3
@@ -22,7 +22,8 @@ Standing in front of a full granary on the last day of autumn.
 
 ## Detailed Rules
 
-1. A **field** is 8 x 8 tiles (64). Each year the player sets it to grain, peas or fallow.
+1. A **field** is 64 connected tiles, laid out by the village (`settlement-growth.md`). Each year
+   the player sets how many fields get grain, peas or rest. The most worn fields rest first.
 2. **Sowing** happens in Spring. A field needs ploughing (64 tiles at 8 per worker-day) and
    sowing (64 tiles at 16 per worker-day): 12 worker-days, plus 48 seed.
 3. Crops grow through Summer without work.
@@ -82,7 +83,8 @@ year takes four or five fields in all. That is the first reason to grow.
 ## Dependencies
 
 - Depends on: `time-and-seasons.md`, `world-map.md` (fertility), `households.md` (hands, eating).
-- Uses: `buildings-and-production.md` (granary, farmstead, hut).
+- Uses: `buildings-and-production.md` (granary, farmstead, hut),
+  `settlement-growth.md` (where fields lie).
 - Used by: later Trade (surplus), Military (supplies), Events (frost, wet harvest).
 
 ## Tuning Knobs

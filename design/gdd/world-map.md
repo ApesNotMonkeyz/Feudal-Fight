@@ -1,6 +1,6 @@
 # World Map
 
-> **Status**: In Review
+> **Status**: Approved
 > **Author**: Claude, for the user
 > **Last Updated**: 2026-12-24
 > **Implements Pillar**: 2 and 4
@@ -24,7 +24,7 @@ You can look past your last field and see your neighbour's smoke.
 
 1. The map is a grid of tiles. Milestone 1 uses 96 x 96. The Region uses up to 256 x 256.
 2. A tile has a **ground** (grass, forest floor, marsh, rock, water), a **fertility** from 0 to
-   100, an optional **feature** (trees, berry bush, stone, ore), and an optional road or building.
+   100, an optional **feature** (trees, berry bush, stone, ore), and an optional path or building.
 3. Land is flat for the game's rules. Hills and rivers are areas of tiles that block or slow.
    There are no height levels in this version.
 4. Worlds are generated from a seed: water, then fertility, then forests, then resources, then
@@ -48,22 +48,21 @@ You can look past your last field and see your neighbour's smoke.
 
 - `d`: walking distance in tiles from a household's home to its workplace
 - Range 0.4 to 1.0. Example: 25 tiles gives `1 - 0.02 * 15 = 0.7`, so 70 % output.
-- A road tile counts as half a tile of distance.
+- A path tile counts as half a tile of distance.
 
 **Regrowth:** an empty tile beside at least 3 tree tiles has a 2 % chance each Spring day.
 
 ## Edge Cases
 
 - **Workplace cannot be reached:** no output, and the building shows a "no path" sign.
-- **Turning while placing a building:** the building stays on its tile and keeps its facing.
 - **100 seeds in a row fail rule 5:** generation stops with an error that names the seeds.
-- **Trees grow only on empty tiles,** never on a road, a field or a building site.
+- **Trees grow only on empty tiles,** never on a path, a field or a building site.
 
 ## Dependencies
 
 - Depends on: `time-and-seasons.md` (seasonal look, regrowth days).
 - Used by: `households.md` (distance), `farming-and-food.md` (fertility),
-  `buildings-and-production.md` (footprints, resources), later Trade and Military (routes).
+  `buildings-and-production.md` (footprints, resources), `settlement-growth.md` (sites, paths), later Trade and Military (routes).
 - Drawing: `design/art/art-bible.md`, `docs/architecture/adr-0002-four-way-isometric-view.md`.
 
 ## Tuning Knobs
@@ -71,7 +70,7 @@ You can look past your last field and see your neighbour's smoke.
 | Knob | Start | Safe range | Affects |
 |---|---|---|---|
 | `free_distance` | 10 tiles | 5 to 20 | How compact a hamlet must be |
-| `distance_penalty` | 0.02 | 0.01 to 0.05 | Value of roads |
+| `distance_penalty` | 0.02 | 0.01 to 0.05 | Value of paths |
 | `regrowth_chance` | 2 % | 0.5 to 5 % | Whether wood runs out |
 | `start_fertile_fields` | 6 | 4 to 10 | How hard the start is |
 

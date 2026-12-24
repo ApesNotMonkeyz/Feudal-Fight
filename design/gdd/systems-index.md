@@ -1,6 +1,6 @@
 # Systems Index: Feudal Fight
 
-> **Status**: Draft
+> **Status**: Approved by the user on 2026-12-24. System 17 was added from their change
 > **Created**: 2026-12-24
 > **Last Updated**: 2026-12-24
 > **Source Concept**: design/gdd/game-concept.md
@@ -18,14 +18,15 @@ Neighbour, `Alpha` is The Region, `Full Vision` is the rest.
 
 | # | System Name | Category | Priority | Status | Design Doc | Depends On |
 |---|---|---|---|---|---|---|
-| 1 | Time and Seasons | Core | MVP | In Review | design/gdd/time-and-seasons.md | none |
-| 2 | World Map | Core | MVP | In Review | design/gdd/world-map.md | Time and Seasons |
-| 3 | Households | Gameplay | MVP | In Review | design/gdd/households.md | Time and Seasons, World Map |
-| 4 | Farming and Food | Economy | MVP | In Review | design/gdd/farming-and-food.md | Time and Seasons, World Map, Households |
-| 5 | Buildings and Production | Economy | MVP | In Review | design/gdd/buildings-and-production.md | World Map, Households |
-| 6 | Town Interface (inferred) | UI | MVP | Not Started | — | 1 to 5 |
-| 7 | Save and Load (inferred) | Persistence | MVP | Not Started | — | 1 to 5 |
-| 8 | Rival Lords | Gameplay | Vertical Slice | Not Started | — | 1 to 5 |
+| 1 | Time and Seasons | Core | MVP | Approved | design/gdd/time-and-seasons.md | none |
+| 2 | World Map | Core | MVP | Approved | design/gdd/world-map.md | Time and Seasons |
+| 3 | Households | Gameplay | MVP | Approved | design/gdd/households.md | Time and Seasons, World Map |
+| 4 | Farming and Food | Economy | MVP | Approved | design/gdd/farming-and-food.md | Time and Seasons, World Map, Households |
+| 5 | Buildings and Production | Economy | MVP | Approved | design/gdd/buildings-and-production.md | World Map, Households |
+| 17 | Settlement Growth | Gameplay | MVP | In Review | design/gdd/settlement-growth.md | World Map, Households, Buildings and Production |
+| 6 | Town Interface (inferred) | UI | MVP | Not Started | — | 1 to 5, 17 |
+| 7 | Save and Load (inferred) | Persistence | MVP | Not Started | — | 1 to 5, 17 |
+| 8 | Rival Lords | Gameplay | Vertical Slice | Not Started | — | 1 to 5, 17 |
 | 9 | Trade | Economy | Vertical Slice | Not Started | — | 4, 5, 8 |
 | 10 | Diplomacy | Gameplay | Vertical Slice | Not Started | — | 8, 9 |
 | 11 | Feudal Order (inferred) | Gameplay | Alpha | Not Started | — | 3, 10 |
@@ -44,7 +45,7 @@ document through `/design-system` before it is built.
 
 **Rival Lords.** Each realm has a lord with a temperament (cautious, greedy, proud, pious) and
 a yearly plan. The plan answers in order: will my people live through winter, what am I short
-of, who can supply it, whom do I fear. It issues the same commands as the player, sees only
+of, who can supply it, whom do I fear. It chooses among the same needs and ways as the player, sees only
 what a player in its place would see, and records the reason for each major decision so the
 player can learn it.
 
@@ -71,7 +72,7 @@ sign before it strikes and at least two answers. Events hit any realm, not only 
 **Growth and Ambitions.** Settlement stage unlocks buildings and duties. Ambitions are the three
 ways to win.
 
-**Town Interface.** Build, assign, inspect, and a "winter readiness" view that always shows days
+**Town Interface.** Needs and their ways, hands per work, inspect, and a "winter readiness" view that always shows days
 of food and fuel in store against days left. Mouse first; every action also has a key.
 
 **Save and Load.** The whole simulation state plus the seed. Loading then running gives the same
@@ -80,14 +81,14 @@ result as never having saved.
 ## Dependency Map
 
 - **Foundation:** Time and Seasons, World Map, Save and Load
-- **Core:** Households, Farming and Food, Buildings and Production
+- **Core:** Households, Farming and Food, Buildings and Production, Settlement Growth
 - **Feature:** Rival Lords, Trade, Diplomacy, Feudal Order, Military, Events, Growth
 - **Presentation:** Town Interface, Sound and Music
 - **Polish:** Onboarding
 
 ## Recommended Design Order
 
-1. Review and approve systems 1 to 5 together. They share numbers.
+1. Review and approve Settlement Growth. Systems 1 to 5 are approved.
 2. Town Interface (`/ux-design`), then Save and Load.
 3. Build and play milestone 1 before designing Trade or Diplomacy in detail.
 4. Rival Lords, Trade and Diplomacy together. Then Feudal Order and Military together.
@@ -103,6 +104,7 @@ result as never having saved.
 
 | System | Risk | Mitigation |
 |---|---|---|
+| Settlement Growth | Villages must look natural without the player's hand | Grow 200 villages headless and look at them before other work on it |
 | Rival Lords | Must run a whole town well without cheating | Let the AI play milestone 1's hamlet headless before milestone 2 |
 | World Map | Four views and correct drawing order | Prototype one rotating scene first (ADR-0002) |
 | Farming and Food | The game's whole tension depends on it | Headless runs over many seeds against the targets in the document |
@@ -111,7 +113,7 @@ result as never having saved.
 
 | Metric | Count |
 |---|---|
-| Total systems | 16 |
-| Documents drafted | 5 |
-| Documents approved | 0 |
-| MVP systems drafted | 5 of 7 |
+| Total systems | 17 |
+| Documents drafted | 6 |
+| Documents approved | 5 |
+| MVP systems drafted | 6 of 8 |

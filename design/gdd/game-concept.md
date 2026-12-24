@@ -1,7 +1,7 @@
 # Game Concept: Feudal Fight
 
 *Created: 2026-12-24*
-*Status: Draft (the user approves it by merging or saying so)*
+*Status: Approved by the user on 2026-12-24, with one change: the village places its own buildings*
 
 "Feudal Fight" is the repository's name, used here as a working title.
 
@@ -23,6 +23,7 @@ draft, which the user may change. Unmarked text explains one of the two.
 | **View** | 2D pixel world, isometric diamond tiles, fixed camera angle that turns in four steps *(user)* |
 | **Players** | One player against computer-controlled lords *(user: AI players)*. No multiplayer *(proposed)* |
 | **Platform** | Browser first, Windows later *(user, in the Godot setup request)* |
+| **Control** | The player decides needs and how to meet them. Buildings, fields and paths find their own place, differently in each playthrough *(user)* |
 | **Input** | Mouse and keyboard *(proposed)* |
 | **Session** | 30 to 90 minutes; one game year is about 24 minutes at normal speed *(proposed)* |
 
@@ -38,12 +39,15 @@ Every rival lord lives by the same rules you do. They sow, hoard, freeze and go 
 same map, so a neighbour's bad harvest is your chance to sell, to help or to attack, and yours
 is theirs.
 
+The village is never the same twice. You decide what it needs; the land and its people decide the
+shape it takes.
+
 ## Core Loop
 
 | Span | What the player does |
 |---|---|
-| **Moment** (30 s) | Place a building, move workers, see goods and people respond |
-| **Season** (6 min) | Prepare for the next season: sow, harvest, stock, build, bargain |
+| **Moment** (30 s) | Notice a need, choose a way to meet it, move hands, watch the village respond |
+| **Season** (6 min) | Prepare for the next season: sow, harvest, stock, grow, bargain |
 | **Year** (24 min) | Survive winter, take stock, choose where to grow and whom to deal with |
 | **Realm** (hours) | Rise from hamlet to town to lordship over other settlements |
 
@@ -82,6 +86,7 @@ Each one is playable, and tests one question before the next begins.
 ## Out of Scope *(proposed)*
 
 - Multiplayer.
+- Placing buildings, fields or roads by hand *(user)*.
 - Controlling single soldiers in battle. You raise, supply, order and position companies.
 - Real nations, rulers or historical campaigns.
 - Magic and fantasy creatures.
@@ -94,13 +99,14 @@ Each one is playable, and tests one question before the next begins.
 | Two games in one | The town or the strategy could feel like a chore | Milestone 2 tests the join before the strategy side is built out |
 | Many realms at once | Several full towns must run in a browser | Simulate households, not single people, and separate it from drawing (ADR-0001) |
 | Four drawings per building | Art cost multiplies | Strict sprite rules, small overlay animations, one shared palette (`design/art/art-bible.md`) |
+| The village grows in ugly or silly ways | The player cannot fix it by hand | Simple site rules with few numbers, tested over many worlds (`settlement-growth.md`) |
 | Rivals look unfair or stupid | Breaks the hook | Same rules, no hidden bonuses, and their reasons are shown |
 
 ## References
 
 | Game | Take | Leave |
 |---|---|---|
-| Banished | Winter as the real enemy, small population that matters | Isolation: no neighbours |
+| Banished | Winter as the real enemy, small population that matters | Isolation; placing everything by hand |
 | Crusader Kings | Oaths, opinion, vassals | Family drama as the main system |
 | RollerCoaster Tycoon | Isometric view in four turns, readable at a glance | |
 | The Settlers II | Goods you can see moving | Road micromanagement |

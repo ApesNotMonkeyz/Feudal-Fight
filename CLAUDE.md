@@ -168,7 +168,9 @@ these before any design, code or art decision:
 3. **Nothing from nothing.** Every good, coin and soldier has a source in the world.
 4. **The world never turns, only the picture.** Four views, four real drawings per building.
 5. **Numbers live in design documents and `assets/data/`,** never in code, and the two agree.
-6. **Finish a milestone before starting the next.** Ideas for later go in the systems index.
+6. **The player never places anything.** They choose a need and a way to meet it; the village chooses
+   the site, differently in each world (`design/gdd/settlement-growth.md`).
+7. **Finish a milestone before starting the next.** Ideas for later go in the systems index.
 
 **Project skills:** `add-game-content` for any new building, good, crop, unit or event;
 `four-view-sprite` for any art that stands in the world.

@@ -1,8 +1,8 @@
 # Game Pillars: Feudal Fight
 
-- **Version**: 0.1
+- **Version**: 1.0
 - **Last Updated**: 2026-12-24
-- **Status**: Draft
+- **Status**: Approved by the user on 2026-12-24. Pillar 5 was added from their change
 
 A pillar settles arguments. If a feature serves none of these, it does not go in.
 
@@ -75,6 +75,24 @@ number in a panel and a sign in the world, do the sign first.
 
 **Breaks it:** decoration that looks like a problem; a famine you only find in a table.
 
+## Pillar 5: You Decide, the Village Grows
+
+**Definition:** The player decides what is needed and how to get it. Where it ends up follows from
+the land, the paths and the people, and is new in every playthrough.
+
+**Design test:** Between a control that gives the player more precision and one that gives a more
+meaningful choice, choose the second. If a choice is only about position, the village makes it.
+
+| Area | What it means |
+|---|---|
+| Design | Every need has several ways to meet it, each with a cost and a catch. |
+| Art | Buildings, paths and fields must look right in any arrangement. |
+| Interface | Needs come first. There is no building menu with a ghost to place. |
+| Engineering | Sites are chosen by the simulation from the seed, for every realm alike. |
+
+**Breaks it:** a "move building" tool; a village that looks like a grid; two games with the same
+village.
+
 ## When Pillars Conflict
 
 Pillar 2 wins over convenience, always. Otherwise the lower number wins.
@@ -83,4 +101,5 @@ Pillar 2 wins over convenience, always. Otherwise the lower number wins.
 
 - **Not a battle game.** Wars are decided by supply, position and timing more than reflexes.
 - **Not a spreadsheet.** Depth comes from choices that affect each other, not from many goods.
+- **Not a city painter.** Beauty comes from growth, not from the player arranging tiles.
 - **Not a history lesson.** Medieval life gives the logic; fun and clarity win over accuracy.

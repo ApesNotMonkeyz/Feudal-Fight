@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed
+Accepted
 
 ## Date
 
@@ -14,7 +14,7 @@ Proposed
 
 ## Decision Makers
 
-Drafted by Claude. Waiting for the user.
+Drafted by Claude. Accepted by the user on 2026-12-24.
 
 ## Summary
 
@@ -73,7 +73,8 @@ src/ui/   src/view/   src/ai/      read state, send commands
 ### Key Interfaces
 
 - `WorldState`: all state. Can be turned into plain data and back.
-- `Command`: one order from one realm, such as "build a cottage here". The simulation checks it
+- `Command`: one order from one realm, such as "open a woodcutters' camp". It
+  never names a tile for a building. The simulation checks it
   and answers accepted, or refused with a reason. The player's clicks and rival lords both use it.
 - `tick()`: advances the world by one fixed step.
 - `RealmView`: what one realm is allowed to know. The AI and the player's interface read this.
@@ -86,6 +87,7 @@ src/ui/   src/view/   src/ai/      read state, send commands
 - Goods must be whole numbers counted in thousandths of a unit, so totals add up exactly and
   results are equal on every platform.
 - Looping over a dictionary must not decide a result. Sort by id.
+- Building sites must be chosen inside the simulation, from the seed, never by the view or the AI.
 - Households are the smallest simulated unit. Walking figures belong to `src/view/`.
 - Goods must move only through one transfer function that records source and target.
 

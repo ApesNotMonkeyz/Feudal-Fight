@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed
+Accepted
 
 ## Date
 
@@ -14,8 +14,8 @@ Proposed
 
 ## Decision Makers
 
-The user chose isometric diamond tiles and four views on 2026-12-24. The method below was
-drafted by Claude and waits for the user.
+The user chose isometric diamond tiles and four views, and accepted the method below, on
+2026-12-24. Claude drafted it.
 
 ## Summary
 
@@ -122,7 +122,7 @@ mapped, and the lowest `(u, v)` of the result is its view origin. In views 1 and
 |------------|-------------|--------------------------|
 | world-map.md | Four turns return the first picture; state is the same in every view | One pure mapping; the world never turns |
 | world-map.md | Clicking works in all views and zoom steps | The inverse mapping is in the same file |
-| buildings-and-production.md | Buildings can be placed in four facings | Facing plus view picks the sprite |
+| buildings-and-production.md | Buildings stand in any of four facings | Facing plus view picks the sprite |
 
 ## Performance Implications
 - **CPU**: Target: a turn finishes within 100 ms for the visible area. Not measured yet.
