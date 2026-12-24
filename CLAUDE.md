@@ -5,11 +5,14 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 
 ## Technology Stack
 
-- **Engine**: [CHOOSE: Web / Godot 4 / Unity / Unreal Engine 5]
-- **Language**: [CHOOSE: TypeScript / GDScript / C# / C++ / Blueprint]
+- **Engine**: Godot 4.8 (exact build pinned in `tools/godot/versions.env`)
+- **Language**: GDScript
 - **Version Control**: Git with trunk-based development
-- **Build System**: [SPECIFY after choosing engine]
-- **Asset Pipeline**: [SPECIFY after choosing engine]
+- **Build System**: Godot Export Templates, run by `tools/ci/check.sh` and GitHub Actions
+- **Asset Pipeline**: Godot Import System + custom resource pipeline
+
+**`godot` missing in a cloud session?** Run `tools/godot/setup.sh` (about 20 seconds), then
+`tools/ci/check.sh`, which runs the same checks as CI. See `docs/cloud-development.md`.
 
 > **Note**: Engine-specialist agents exist for Godot, Unity, and Unreal with
 > dedicated sub-specialists. Use the set matching your engine.
@@ -25,6 +28,7 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
      step and /project-settings (engine.name) write
      @docs/engine-reference/<engine>/VERSION.md here for the chosen engine. Skills
      that need the pinned version read that file on demand either way. -->
+@docs/engine-reference/godot/VERSION.md
 
 
 ## Technical Preferences
