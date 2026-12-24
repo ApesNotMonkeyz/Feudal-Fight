@@ -63,6 +63,48 @@ See `docs/COLLABORATIVE-DESIGN-PRINCIPLE.md` for full protocol and examples.
 > **First session?** Say "make me a game" (`/prototype`), or run `/start` to begin
 > the guided onboarding flow.
 
+## Skill Routing
+
+Claude Code Game Studios (CCGS) skills own the **workflow**: what to build, documents,
+approvals, gates. The 16 third-party skills supply **technique** while doing that work.
+Versions, licences and review notes: `.claude/docs/third-party-skills.md`.
+
+**Pick the workflow first, then load only the technique skills the task touches:**
+
+| Task | Workflow (CCGS) | Technique (third-party) |
+|---|---|---|
+| Ideas, design, planning, stories | `/brainstorm`, `/design-system`, `/create-epics`, `/create-stories` | none |
+| Architecture | `/create-architecture`, `/architecture-decision` | `godot-nodes-scenes`, `godot-signals-groups`, `godot-resources` |
+| Implement a story | `/dev-story` | `godot-gdscript`, plus the rows below that apply |
+| 2D movement, collision, animation | `/dev-story` | `godot-2d-movement`, `godot-physics`, `godot-animation` |
+| Tile maps, world generation | `/dev-story` | `procedural-gen` (algorithm), then `godot-tilemap` (painting) |
+| Save and load | `/dev-story`; `/security-audit` for tampering | `save-systems` |
+| Menus and HUD | `/ux-design`, `/team-ui` | `godot-ui-control` |
+| Performance | `/perf-profile` | `performance-optimization` |
+| A bug or failing test | `/bug-report` to record it | `systematic-debugging` to find the cause |
+| Test framework, CI, QA | `/test-setup`, `/qa-plan`, `/smoke-check` | `test-driven-development`, `godot-gdscript-headless-testing` |
+| Claiming work is done | `/story-done` | `verification-before-completion` |
+
+**When instructions conflict**, the order is: the user, this file and `.claude/rules/`,
+CCGS skills, third-party skills. In particular:
+
+- **Approval still applies.** No third-party skill waives "May I write" or permits a commit.
+- **Godot version:** use the version pinned in `project.yaml` and
+  `docs/engine-reference/godot/`. Most `godot-*` skills target 4.8; check anything they
+  mark as new against the pin.
+- **Tests:** lasting tests use gdUnit4 in `tests/unit/` and `tests/integration/`, and
+  `/test-setup` owns CI. Use the `SceneTree` runners in the Godot skills for smoke runs and
+  diagnosis, not as a second framework.
+- **TDD:** applies to gameplay logic. Prototypes, config, and visual or UI work follow the
+  evidence table in the coding standards. Its "delete it and start over" rule covers only
+  code you wrote in the current task; never delete existing or user-written code under it.
+- **Autoloads:** for stateless services and event buses only. `.claude/rules/gameplay-code.md`
+  bans singletons for game state, so do not copy the `GameState` autoload example.
+- **Skills named but not installed** (such as `game-ai` or `platformer`): use the matching
+  CCGS agent instead, and do not install more without asking.
+- **Subagents without the Skill tool** can Read `.claude/skills/<name>/SKILL.md`. Name the
+  relevant ones in the brief.
+
 ## Coding Standards
 
 @.claude/docs/coding-standards.md
