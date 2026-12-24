@@ -69,7 +69,7 @@ stage_test() {
     res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests --ignoreHeadlessMode
   case $? in
     0) ;;
-    100) fail "a test failed, see the test report" ; return 1 ;;
+    100) fail "failed: $(grep -oE '\w+\.gd > \w+ FAILED' "$LOG" | sed 's/ FAILED$//' | sort -u | paste -sd ',' -)" ; return 1 ;;
     101) fail "a test left nodes behind (orphans)" ; return 1 ;;
     105) fail "a test script does not parse" ; return 1 ;;
     *) fail "the test runner did not finish" ; return 1 ;;
