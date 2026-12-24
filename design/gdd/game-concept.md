@@ -64,6 +64,9 @@ back what the town lacks: land, goods, people and safety.
 | Market town | 31 to 70 | Regular trade, taxes, garrison, vassals |
 | Lordship | 71 and more, or several settlements | Castles, campaigns, alliances of many realms |
 
+The hamlet's two new families a year would take over 30 years to reach lordship. Each later stage
+needs its own, faster growth rate. That belongs to Growth and Ambitions, not yet designed.
+
 ## Winning and Losing *(proposed)*
 
 - **Goal:** choose one of three ambitions at the start and complete it: rule the region by

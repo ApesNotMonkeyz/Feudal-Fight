@@ -45,9 +45,9 @@ Milling and baking belong to the village stage: they turn 4 grain into 5 food.
 
 **Yield** `Y = tiles_harvested * base * fertility / 100 * weather`
 
-- `base`: grain 4, peas 2.5
+- `base`: grain 3.5, peas 2.5
 - `weather`: 0.8 to 1.15, from the growing season; 1.0 is normal, and it is 1.0 in the first year
-- Example: grain at fertility 80 gives `64 * 4 * 0.8 * 1.0 = 204.8`.
+- Example: grain at fertility 80 gives `64 * 3.5 * 0.8 * 1.0 = 179.2`.
 
 **Seed** `= 0.75 * tiles`, 48 per field.
 
@@ -55,19 +55,20 @@ Milling and baking belong to the village stage: they turn 4 grain into 5 food.
 
 | Fields of grain | Harvest | Needed for Autumn, Winter and next seed | Left over |
 |---|---|---|---|
-| 2 | 410 | 480 + 96 = 576 | -166 |
-| 3 | 614 | 480 + 144 = 624 | -10 |
-| 4 | 819 | 480 + 192 = 672 | +147 |
+| 2 | 358 | 480 + 96 = 576 | -218 |
+| 3 | 538 | 480 + 144 = 624 | -86 |
+| 4 | 717 | 480 + 192 = 672 | +45 |
 
-Spoilage is not in the table. For three fields it is about 40, so three fields need roughly 50
-more food from Autumn gathering, about 13 worker-days.
+Spoilage is not in the table. For three fields it is about 40, so three fields need roughly 125
+more food from Autumn gathering and fishing, about 32 worker-days beside the 32 of harvest.
 
 Before the first harvest, 20 people eat 480 in Spring and Summer. With 300 food at the start and
 144 used as seed, 324 must be gathered: 81 of the 240 worker-days in those seasons. Sowing three
 fields takes 36. That leaves 123 for clearing land, wood and building, and fuel for the year
 takes 45. The starting food lasts just under 8 days after sowing, so gathering cannot wait.
 
-**What this creates:** three fields is just enough, two is hunger, four is a surplus to trade.
+**What this creates:** three fields is enough only with a busy Autumn, two is hunger before Spring,
+four gives room for a small surplus to trade.
 Fertility holds only with one resting year for every two of grain, so sowing three fields every
 year takes four or five fields in all. That is the first reason to grow.
 
@@ -91,7 +92,7 @@ year takes four or five fields in all. That is the first reason to grow.
 
 | Knob | Start | Safe range | Affects |
 |---|---|---|---|
-| `grain_base_yield` | 4 | 3 to 5 | Whether three fields are enough |
+| `grain_base_yield` | 3.5 | 3 to 5 | Whether three fields are enough |
 | `seed_per_tile` | 0.75 | 0.5 to 1 | Cost of a bad year |
 | `gather_per_worker_day` | 4 | 2 to 5 | How much fields matter |
 | `fertility_loss_grain` | 20 | 10 to 30 | Pressure to rest fields |

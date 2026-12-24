@@ -23,7 +23,7 @@ Neighbour, `Alpha` is The Region, `Full Vision` is the rest.
 | 3 | Households | Gameplay | MVP | Approved | design/gdd/households.md | Time and Seasons, World Map |
 | 4 | Farming and Food | Economy | MVP | Approved | design/gdd/farming-and-food.md | Time and Seasons, World Map, Households |
 | 5 | Buildings and Production | Economy | MVP | Approved | design/gdd/buildings-and-production.md | World Map, Households |
-| 17 | Settlement Growth | Gameplay | MVP | In Review | design/gdd/settlement-growth.md | World Map, Households, Buildings and Production |
+| 17 | Settlement Growth | Gameplay | MVP | Approved | design/gdd/settlement-growth.md | World Map, Households, Buildings and Production |
 | 6 | Town Interface (inferred) | UI | MVP | Not Started | — | 1 to 5, 17 |
 | 7 | Save and Load (inferred) | Persistence | MVP | Not Started | — | 1 to 5, 17 |
 | 8 | Rival Lords | Gameplay | Vertical Slice | Not Started | — | 1 to 5, 17 |
@@ -88,7 +88,8 @@ result as never having saved.
 
 ## Recommended Design Order
 
-1. Review and approve Settlement Growth. Systems 1 to 5 are approved.
+1. Play a rough First Winter test (`prototypes/first-winter-concept/`) and correct systems 1 to 5
+   and 17 from what it shows. All six are approved as the starting point.
 2. Town Interface (`/ux-design`), then Save and Load.
 3. Build and play milestone 1 before designing Trade or Diplomacy in detail.
 4. Rival Lords, Trade and Diplomacy together. Then Feudal Order and Military together.
@@ -115,5 +116,5 @@ result as never having saved.
 |---|---|
 | Total systems | 17 |
 | Documents drafted | 6 |
-| Documents approved | 5 |
+| Documents approved | 6 |
 | MVP systems drafted | 6 of 8 |

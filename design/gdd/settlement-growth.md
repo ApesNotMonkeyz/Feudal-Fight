@@ -1,6 +1,6 @@
 # Settlement Growth
 
-> **Status**: In Review
+> **Status**: Approved
 > **Author**: Claude, from the user's decision of 2026-12-24
 > **Last Updated**: 2026-12-24
 > **Implements Pillar**: 5 (You Decide, the Village Grows), 2 and 4
@@ -9,7 +9,7 @@
 
 **The user's decision:** the player does not place buildings. The player decides that the village
 needs more firewood, and how to get it. Where things end up is worked out by the game, in a
-natural way that is new in each playthrough. The rest of this document is a proposal for how.
+natural way that is new in each playthrough. The rest of this document is how, approved the same day.
 
 All numbers are starting values. None has been playtested.
 

@@ -31,9 +31,9 @@ These are families you know by name. Losing one hurts.
    as the season demands.
 5. Shortage is shared. If stores cannot cover everybody, every household gets the same share.
    (Later systems may let the lord choose who eats.)
-6. **Wellbeing** runs from 0 to 100 and starts at 60. Food alone lifts it to 80 at most; the
-   rest is for later comforts such as ale, warm clothes and a chapel. It moves once per day by the sum of what
-   applies in the table below.
+6. **Wellbeing** runs from 0 to 100 and starts at 60. Food alone lifts it to 75 at most; the
+   rest is for later comforts such as ale, warm clothes and a chapel. It moves once per day by the
+   sum of what applies in the table below.
 7. At wellbeing 0, one member dies and wellbeing is set to 15. When fewer than 2 members remain,
    the household ends, and a survivor joins another household with room if there is one.
 8. A household below 25 for 6 days in a row leaves for another realm, or off the map if none
@@ -46,10 +46,9 @@ These are families you know by name. Losing one hurts.
 | Daily condition | Wellbeing |
 |---|---|
 | Fully fed | +1, up to 60 |
-| Fully fed with two or more kinds of food | +1 more, up to 80 |
-| Partly fed | -6 x missing share |
-| Heating needed and fully met | 0 |
-| Heating needed and not met | -4 x missing share x winter severity |
+| Fully fed with two or more kinds of food | +1 more, up to 75 |
+| Partly fed | -14 x missing share |
+| Not enough fuel | -8 for each firewood the household is missing today |
 | No home | -2 |
 | Member died this season | -1 |
 
@@ -57,9 +56,12 @@ These are families you know by name. Losing one hurts.
 
 **Wellbeing** `W' = clamp(W + sum(conditions), 0, 100)`
 
-- Example: half rations and half the fuel in a normal winter: `-6 * 0.5 - 4 * 0.5 * 1.0 = -5`
-  per day. From 60, the first death comes on day 12, the last day of winter.
-- No food at all but warm: -6 per day, first death on day 10.
+- Half the fuel in a normal winter: one firewood missing, `-8` per day. Even a content household
+  at 75 has its first death on day 10 of 12.
+- No food at all but warm: `-14` per day. From 60, first death on day 5.
+- Half rations and half the fuel: `-7 - 8 = -15` per day. From 60, first death on day 4.
+- A severe winter needs 3 firewood a day. Stores for a normal one leave 1 missing: same as the
+  first example.
 
 **Work done per day** `= workers * travel_factor * mood`
 
@@ -86,15 +88,15 @@ These are families you know by name. Losing one hurts.
 | Knob | Start | Safe range | Affects |
 |---|---|---|---|
 | `food_per_person_day` | 1 | fixed | The unit all food is measured in |
-| `hunger_penalty` | 6 | 3 to 10 | Days until starvation |
-| `cold_penalty` | 4 | 2 to 8 | How deadly winter is |
+| `hunger_penalty` | 14 | 8 to 20 | Days until starvation |
+| `cold_penalty` | 8 | 4 to 12 | How deadly winter is |
 | `leave_threshold` | 25 | 10 to 40 | How soon people give up |
 | `arrivals_per_year` | 2 | 1 to 5 | Growth speed |
 
 ## Acceptance Criteria
 
 - [ ] With full stores, wellbeing never falls because of food or cold.
-- [ ] With no food from wellbeing 60, the first member dies on day 10.
+- [ ] With no food from wellbeing 60, the first member dies on day 5.
 - [ ] Two realms with identical state and orders develop identically, whoever controls them.
 - [ ] 800 households settle a day inside the time budget in ADR-0001.
 - [ ] No household leaves on a Winter day.
