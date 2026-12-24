@@ -51,7 +51,13 @@ Each folder is complete: `SKILL.md` plus its `references/`, `assets/` and
 - `check_godot_project.py`: Python 3.10+, standard library only.
 - `create-game-assets` scripts: Python 3.10+ and Pillow 10 to 13. `uv run <script>` fetches
   Pillow into an isolated environment, which needs access to PyPI.
-- The `.gd` checks: a Godot 4 binary. Claude Code Web does not include one by default.
+- The `.gd` checks: a Godot 4 binary. In a cloud session, `tools/godot/setup.sh` installs the
+  pinned one.
+
+All four `.gd` checks were run on Godot 4.8-stable on 2026-12-24 against a small test project.
+The compile, controller and animation checks passed it and failed a deliberately broken copy.
+`frame_stats.gd` was run only on a passing case. The animation check ran without an
+`AnimationTree`, so its state-machine part is untested here.
 
 ### Local changes
 

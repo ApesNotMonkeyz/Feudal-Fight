@@ -98,11 +98,13 @@ start only when the user types them: print the command, do not try to run it.
 CCGS skills, third-party skills. In particular:
 
 - **Approval still applies.** No third-party skill waives "May I write" or permits a commit.
-- **Godot version:** use the version pinned in `project.yaml` and
-  `docs/engine-reference/godot/`. Most `godot-*` skills target 4.8; check anything they
-  mark as new against the pin.
-- **Tests:** lasting tests use gdUnit4 in `tests/unit/` and `tests/integration/`, and
-  `/test-setup` owns CI. Use the `SceneTree` runners in the Godot skills for smoke runs and
+- **Godot version:** the project is pinned to Godot 4.8 (`project.yaml`), which is also what
+  most `godot-*` skills target. `procedural-gen`, `save-systems`, `game-ai`, `camera-systems`
+  and `create-game-assets` cite 4.7, as do the `docs/engine-reference/godot/modules/` files:
+  check those claims against that folder's `breaking-changes.md`.
+- **Tests:** lasting tests use gdUnit4 in `tests/unit/` and `tests/integration/`.
+  The framework and CI come from the project's `tools/` and `.github/workflows/`; do not
+  scaffold a second setup. Use the `SceneTree` runners in the Godot skills for smoke runs and
   diagnosis, not as a second framework.
 - **TDD:** applies to gameplay logic. Prototypes, config, and visual or UI work follow the
   evidence table in the coding standards. Its "delete it and start over" rule covers only
