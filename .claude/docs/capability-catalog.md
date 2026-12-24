@@ -2,7 +2,8 @@
 
 Every skill and agent in this project and when to use it. Start with **Find by need**; the
 full lists follow. Rules for combining them, and which instruction wins in a conflict, are
-in `CLAUDE.md` § Skill Routing.
+in `CLAUDE.md` § Skill Routing. Who owns which responsibility, and how agents work
+together, is in [studio-guide.md](studio-guide.md).
 
 - A **workflow skill** decides what happens next, writes documents and asks for approval.
 - A **technique skill** supplies know-how while a workflow runs.
@@ -23,9 +24,14 @@ in `CLAUDE.md` § Skill Routing.
 | Data-driven design | `/design-system` for the values | `godot-resources` | `systems-designer`, `godot-specialist` |
 | Top-down movement and camera | `/dev-story` † | `godot-2d-movement`, `camera-systems`, `godot-physics` | `gameplay-programmer` |
 | Tile maps and terrain | `/dev-story` † | `godot-tilemap` | `godot-specialist`, `level-designer` |
-| Procedural world generation | `/design-system`, then `/dev-story` † | `procedural-gen`, then `godot-tilemap` | `systems-designer`, `engine-programmer` |
+| Procedural world generation | `/design-system`, then `/dev-story` † | `procedural-gen`, then `godot-tilemap` | `gameplay-programmer`, `level-designer` |
+| World simulation | `/design-system`, then `/dev-story` † | `survival-crafting` for needs and production | `gameplay-programmer`, `systems-designer` |
 | NPC artificial intelligence | `/design-system`, then `/dev-story` † | `game-ai`, then `ai-behavior-trees-utility-ai` | `ai-programmer` |
-| Simulation (needs, production, economy) | `/design-system`, `/balance-check` | `survival-crafting`, `ai-behavior-trees-utility-ai` | `systems-designer`, `economy-designer` |
+| Economic simulation | `/design-system`, `/balance-check` | `survival-crafting` | `economy-designer`, `systems-designer` |
+| Political simulation | `/design-system`, `/balance-check` | | `systems-designer`, `world-builder` |
+| Combat and warfare | `/design-system`, `/team-combat` | `game-ai` | `game-designer`, `systems-designer` |
+| Simulation balancing | `/balance-check` | `godot-gdscript-headless-testing` | `systems-designer`, `qa-tester` |
+| World and story | `/team-narrative` | | `world-builder`, `narrative-director`, `writer` |
 | Save and load | `/dev-story` †, `/security-audit` | `save-systems` | `engine-programmer`, `security-engineer` |
 | Pixel art and assets | `/art-bible`, `/asset-spec`, `/asset-audit` | `create-game-assets`, `godot-animation` | `art-director`, `technical-artist` |
 | Menus and HUD | `/ux-design`, `/ux-review`, `/team-ui` | `godot-ui-control` | `ux-designer`, `ui-programmer` |
@@ -151,22 +157,23 @@ names for `/next-step`, `/project-settings` and `/write-changelog`. Grouped by p
 
 ## Agents (49)
 
-Hierarchy and delegation: [agent-roster.md](agent-roster.md).
+Hierarchy: [agent-roster.md](agent-roster.md). Ownership, workflows and what to do when
+agents are unavailable: [studio-guide.md](studio-guide.md).
 
 | Agent | What it owns |
 |---|---|
 | `accessibility-specialist` | Accessibility standards and assistive features — remapping, text scaling, colorblind modes, screen reader support. |
 | `ai-programmer` | Implements game AI — behavior trees, state machines, pathfinding, perception, decision-making, NPC and enemy behavior, AI debugging. |
 | `analytics-engineer` | Telemetry and analytics — event tracking, player behavior, A/B test frameworks, dashboard specification, data pipelines. |
-| `art-director` | Owns visual identity — style guides, art bible, asset standards, color palettes, UI visual direction. |
+| `art-director` | Owns visual identity — style guides, art bible, asset standards, color palettes, UI visual direction, pixel art direction. |
 | `audio-director` | Owns sonic identity — music direction, sound palette, audio implementation strategy, mix balance. |
 | `community-manager` | Player-facing communication — patch notes, social posts, community updates, feedback collection, player bug triage, crisis communication. |
 | `creative-director` | Highest creative authority — vision, tone, aesthetic direction. Use when a decision affects game identity or department leads deadlock. |
 | `devops-engineer` | Build pipelines, CI/CD configuration, version control workflow, branching strategy, automated test pipelines, deployment infrastructure. |
-| `economy-designer` | Resource economies — loot tables, sink/faucet analysis, progression curve calibration, economic balance. |
-| `engine-programmer` | Core engine systems — rendering pipeline, physics, memory, resource loading, scene management, performance-critical framework code. |
+| `economy-designer` | Resource economies — loot tables, sink/faucet analysis, progression curve calibration, economic balance, economic simulation (production, trade, prices, taxes). |
+| `engine-programmer` | Core engine systems — rendering pipeline, physics, memory, resource loading, scene management, performance-critical framework code, save systems. |
 | `game-designer` | Mechanical and systems design — core loops, progression, combat, economy, player-facing rules. Mechanics-level questions. |
-| `gameplay-programmer` | Implements designed mechanics as code — player systems, combat, interactive features, gameplay system code. |
+| `gameplay-programmer` | Implements designed mechanics as code — player systems, combat, interactive features, gameplay system code, world simulation, procedural generation. |
 | `godot-csharp-specialist` | Godot 4 C# quality — .NET patterns, attribute-based exports, signal delegates, async patterns, type-safe node access. |
 | `godot-gdextension-specialist` | Native code integration with Godot — GDExtension API, godot-cpp and godot-rust bindings, custom node types, the native boundary. |
 | `godot-gdscript-specialist` | GDScript code quality — static typing enforcement, signal architecture, coroutine patterns, GDScript idioms, typed and performant. |
@@ -182,12 +189,12 @@ Hierarchy and delegation: [agent-roster.md](agent-roster.md).
 | `producer` | Production concerns — sprint planning, milestone tracking, risk, scope, cross-department coordination when multiple departments must synchronize. |
 | `prototyper` | Throwaway builds — concept prototypes after brainstorm to test an idea is fun before GDDs; vertical slices pre-production. Speed over standards. |
 | `qa-lead` | Test strategy and process — test plan creation, bug severity assessment, regression planning, release quality gates, readiness evaluation. |
-| `qa-tester` | Writes test cases, bug reports, and checklists — test case generation, regression checklist creation, execution documentation. |
+| `qa-tester` | Writes test cases, bug reports, and checklists — test case generation, regression checklist creation, execution documentation, gameplay validation, simulation balance runs. |
 | `release-manager` | Release pipeline — certification checklists, store submissions and page prep, platform requirements, version numbering, release-day coordination. |
 | `security-engineer` | Protects against cheating, exploits, breaches — anti-cheat measures, secure save data and network comms, player privacy compliance. |
 | `sound-designer` | SFX specifications and spec sheets — audio event documentation, mixing parameters, sound category definitions. |
-| `systems-designer` | Detailed subsystem mechanics — combat formulas, progression curves, crafting recipes, status effect interactions, mathematical modeling of a mechanic. |
-| `technical-artist` | Technical artist bridging art and engineering — shaders, VFX, rendering optimization, art pipeline tools, art-to-engine issues. |
+| `systems-designer` | Detailed subsystem mechanics — combat formulas, progression curves, crafting recipes, status effect interactions, mathematical modeling of a mechanic, political simulation, warfare rules, simulation balance targets. |
+| `technical-artist` | Technical artist bridging art and engineering — shaders, VFX, rendering optimization, art pipeline tools, art-to-engine issues, sprite and animation workflow. |
 | `technical-director` | High-level technical decisions — engine architecture, technology choices, performance strategy, technical risk, cross-system conflicts. |
 | `tools-programmer` | Internal dev tools — editor extensions, content authoring tools, debug utilities, pipeline automation, editor workflow. |
 | `ui-programmer` | Implements user interface systems — menus, HUDs, inventory screens, dialogue boxes, UI framework code, screen flow. |

@@ -84,7 +84,7 @@ start only when the user types them: print the command, do not try to run it.
 | Top-down movement, collision, camera | `/dev-story` † | `godot-2d-movement`, `godot-physics`, `camera-systems` |
 | Tile maps, terrain, world generation | `/dev-story` † | `procedural-gen` (algorithm), then `godot-tilemap` (painting) |
 | NPC AI | `/dev-story` † | `game-ai` (choose the model), then `ai-behavior-trees-utility-ai` if it picks one |
-| Simulation: needs, production, economy | `/design-system`, `/balance-check` | `survival-crafting`, `ai-behavior-trees-utility-ai` |
+| Simulation: politics, needs, production, economy | `/design-system`, `/balance-check` | `survival-crafting`, `ai-behavior-trees-utility-ai` |
 | Save and load | `/dev-story` †; `/security-audit` for tampering | `save-systems` |
 | Pixel art, assets, animation | `/art-bible`, `/asset-spec`, `/asset-audit` | `create-game-assets`, `godot-animation` |
 | Menus and HUD | `/ux-design`, `/team-ui` | `godot-ui-control` |
@@ -116,8 +116,25 @@ CCGS skills, third-party skills. In particular:
 - **Review comments:** posting a reply on GitHub still needs the user's request.
 - **Skills named but not installed** (such as `level-design` or `platformer`): use the matching
   CCGS agent instead, and do not install more without asking.
-- **Subagents without the Skill tool** can Read `.claude/skills/<name>/SKILL.md`. Name the
+- **Subagents without the Skill tool** can read `.claude/skills/<name>/SKILL.md`. Name the
   relevant ones in the brief.
+
+## Studio Roles
+
+Who owns each responsibility, how agents collaborate, and the workflows:
+`.claude/docs/studio-guide.md`. Read it before delegating or starting a new system.
+
+- **Design documents first.** Before making or recommending a decision, every agent, and the
+  main session, reads the approved documents that govern it and cites them. If none exists,
+  say so and ask. Do not invent design facts from the genre or the game's title.
+- **Do the work directly by default.** Delegate only for deep specialist work, an independent
+  review, truly parallel parts, or when a workflow skill calls for it. Never for small edits,
+  lookups or status updates.
+- **No agents in this session?** If the Agent tool or the named agent is not listed, or a call
+  fails, take the roles in turn from `.claude/agents/<name>.md` using the guide's fallback.
+  Label reviews done this way `self-review, not independent`.
+- **Verify tools before relying on them**, including the engine binary. Report what could not
+  be run.
 
 ## Coding Standards
 

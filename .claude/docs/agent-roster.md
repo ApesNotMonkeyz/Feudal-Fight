@@ -9,6 +9,10 @@ Which model an agent runs on is set by the `model:` line in its own file;
 `model-tiers.md` lists the agents that pin one. Every other agent runs on the
 session's model.
 
+For this project's responsibilities (political and economic simulation, warfare, world
+simulation, pixel art and the rest), the owner of each is in
+[studio-guide.md](studio-guide.md).
+
 ## Tier 1 -- Leadership Agents
 | Agent | Domain | When to Use |
 |-------|--------|-------------|
@@ -31,20 +35,20 @@ session's model.
 ## Tier 3 -- Specialist Agents
 | Agent | Domain | When to Use |
 |-------|--------|-------------|
-| `systems-designer` | Systems design | Specific mechanic implementation, formula design, loops |
+| `systems-designer` | Systems design | Specific mechanic rules, formula design, loops, political simulation, warfare rules, balance targets |
 | `level-designer` | Level design | Level layouts, pacing, encounter design, flow |
-| `economy-designer` | Economy/balance | Resource economies, loot tables, progression curves |
-| `gameplay-programmer` | Gameplay code | Feature implementation, gameplay systems code |
-| `engine-programmer` | Engine systems | Core engine, rendering, physics, memory management |
+| `economy-designer` | Economy/balance | Resource economies, economic simulation, loot tables, progression curves |
+| `gameplay-programmer` | Gameplay code | Feature implementation, gameplay systems code, world simulation, procedural generation |
+| `engine-programmer` | Engine systems | Core engine, rendering, physics, memory management, save systems |
 | `ai-programmer` | AI systems | Behavior trees, pathfinding, NPC logic, state machines |
 | `network-programmer` | Networking | Netcode, replication, lag compensation, matchmaking |
 | `tools-programmer` | Dev tools | Editor extensions, pipeline tools, debug utilities |
 | `ui-programmer` | UI implementation | UI framework, screens, widgets, data binding |
-| `technical-artist` | Tech art | Shaders, VFX, optimization, art pipeline tools |
+| `technical-artist` | Tech art | Shaders, VFX, optimization, art pipeline tools, sprite and animation workflow |
 | `sound-designer` | Sound design | SFX design docs, audio event lists, mixing notes |
 | `writer` | Dialogue/lore | Dialogue writing, lore entries, item descriptions |
 | `world-builder` | World/lore design | World rules, faction design, history, geography |
-| `qa-tester` | Test execution | Writing test cases, bug reports, test checklists |
+| `qa-tester` | Test execution | Writing test cases, bug reports, test checklists, simulation balance runs |
 | `performance-analyst` | Performance | Profiling, optimization recs, memory analysis |
 | `devops-engineer` | Build/deploy | CI/CD, build scripts, version control workflow |
 | `analytics-engineer` | Telemetry | Event tracking, dashboards, A/B test design |

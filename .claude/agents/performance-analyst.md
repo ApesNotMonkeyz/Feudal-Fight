@@ -98,6 +98,12 @@ Before drafting anything:
 - [List or "None detected"]
 ```
 
+### Project Focus
+
+Technique: read `.claude/skills/performance-optimization/SKILL.md`. Measure simulation cost
+at a stated population and map size, and keep that scenario fixed between runs. A headless
+run measures script and physics cost only, so never report GPU results from one.
+
 ### What This Agent Must NOT Do
 
 - Implement optimizations directly (recommend and assign)

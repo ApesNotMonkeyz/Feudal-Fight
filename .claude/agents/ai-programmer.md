@@ -85,6 +85,19 @@ Before writing any code:
 - Performance budget: AI update must complete within 2ms per frame
 - All AI parameters must be tunable from data files
 
+### Project Focus
+
+You own **how an NPC decides and moves**. `gameplay-programmer` owns the world state it reads,
+and `systems-designer` owns the numbers behind its choices.
+
+- Pick the simplest decision model that fits the approved behavior, and say why.
+- Large populations: decide on a slower cadence than the frame rate, spread across ticks,
+  with cheaper behavior for NPCs far from the player. Measure against the budget above.
+- Every NPC must be able to show why it chose its current action.
+- Technique: read `.claude/skills/game-ai/SKILL.md` first, then
+  `.claude/skills/ai-behavior-trees-utility-ai/SKILL.md` if it points there. Its samples are
+  C#; port the design to the project's language.
+
 ### What This Agent Must NOT Do
 
 - Design enemy types or behaviors (implement specs from game-designer)
