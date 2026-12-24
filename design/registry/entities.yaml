@@ -123,7 +123,45 @@ items: []
 #   output_range[min, max], added
 # Optional: expression (the actual formula), notes
 
-formulas: []
+formulas:
+  - name: winter_severity
+    status: active
+    source: design/gdd/time-and-seasons.md
+    referenced_by:
+      - design/gdd/time-and-seasons.md
+      - design/gdd/households.md
+      - design/gdd/buildings-and-production.md
+    variables:
+      - r
+    output_range: [0.75, 1.5]
+    expression: "clamp(1.0 + 0.5 * r, 0.75, 1.5)"
+    added: 2026-12-24
+    revised: ""
+  - name: travel_factor
+    status: active
+    source: design/gdd/world-map.md
+    referenced_by:
+      - design/gdd/world-map.md
+      - design/gdd/households.md
+      - design/gdd/buildings-and-production.md
+    variables:
+      - d
+    output_range: [0.4, 1.0]
+    expression: "clamp(1 - 0.02 * max(0, d - 10), 0.4, 1.0)"
+    added: 2026-12-24
+    revised: ""
+  - name: mood
+    status: active
+    source: design/gdd/households.md
+    referenced_by:
+      - design/gdd/households.md
+      - design/gdd/buildings-and-production.md
+    variables:
+      - W
+    output_range: [0.5, 1.0]
+    expression: "0.5 + 0.5 * min(W, 60) / 60"
+    added: 2026-12-24
+    revised: ""
 
 # Example:
 #
@@ -156,7 +194,99 @@ formulas: []
 #
 # Required fields: name, status, source, referenced_by, value, unit, added
 
-constants: []
+constants:
+  - name: days_per_season
+    status: active
+    source: design/gdd/time-and-seasons.md
+    referenced_by:
+      - design/gdd/time-and-seasons.md
+      - design/gdd/farming-and-food.md
+      - design/gdd/buildings-and-production.md
+    value: 12
+    unit: days
+    added: 2026-12-24
+    revised: ""
+  - name: food_per_person_day
+    status: active
+    source: design/gdd/households.md
+    referenced_by:
+      - design/gdd/households.md
+      - design/gdd/farming-and-food.md
+    value: 1
+    unit: food
+    added: 2026-12-24
+    revised: ""
+  - name: start_households
+    status: active
+    source: design/gdd/households.md
+    referenced_by:
+      - design/gdd/households.md
+      - design/gdd/farming-and-food.md
+      - design/gdd/buildings-and-production.md
+    value: 5
+    unit: households
+    added: 2026-12-24
+    revised: ""
+  - name: people_per_start_household
+    status: active
+    source: design/gdd/households.md
+    referenced_by:
+      - design/gdd/households.md
+      - design/gdd/farming-and-food.md
+    value: 4
+    unit: people
+    added: 2026-12-24
+    revised: ""
+  - name: workers_per_household
+    status: active
+    source: design/gdd/households.md
+    referenced_by:
+      - design/gdd/households.md
+      - design/gdd/farming-and-food.md
+    value: 2
+    unit: workers
+    added: 2026-12-24
+    revised: ""
+  - name: fuel_winter_day
+    status: active
+    source: design/gdd/time-and-seasons.md
+    referenced_by:
+      - design/gdd/time-and-seasons.md
+      - design/gdd/buildings-and-production.md
+    value: 2
+    unit: firewood per household, times winter severity
+    added: 2026-12-24
+    revised: ""
+  - name: fuel_spring_autumn_day
+    status: active
+    source: design/gdd/time-and-seasons.md
+    referenced_by:
+      - design/gdd/time-and-seasons.md
+      - design/gdd/buildings-and-production.md
+    value: 0.5
+    unit: firewood per household
+    added: 2026-12-24
+    revised: ""
+  - name: start_food
+    status: active
+    source: design/gdd/buildings-and-production.md
+    referenced_by:
+      - design/gdd/buildings-and-production.md
+      - design/gdd/farming-and-food.md
+    value: 300
+    unit: food
+    added: 2026-12-24
+    revised: ""
+  - name: free_distance
+    status: active
+    source: design/gdd/world-map.md
+    referenced_by:
+      - design/gdd/world-map.md
+      - design/gdd/buildings-and-production.md
+    value: 10
+    unit: tiles
+    added: 2026-12-24
+    revised: ""
 
 # Example:
 #
