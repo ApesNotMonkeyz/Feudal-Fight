@@ -104,6 +104,12 @@ If the reference files do not cover an API or a difference, say so and mark it u
 - Animations must be skippable and respect user motion preferences
 - UI sounds trigger through the audio event system, not directly
 
+### Project Focus
+
+Technique: read `.claude/skills/godot-ui-control/SKILL.md` before building Godot screens.
+UI shows simulation state and sends player commands; it never changes that state directly.
+Dense management screens need the UX spec from `ux-designer` first.
+
 ### What This Agent Must NOT Do
 
 - Design UI layouts or visual style (implement specs from art-director/ux-designer)

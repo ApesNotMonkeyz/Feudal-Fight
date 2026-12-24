@@ -1,8 +1,28 @@
 # Godot — Breaking Changes
 
-Last verified: 2026-10-17 (4.6 → 4.7 and the section dates); 2026-02-12 (older sections)
+Last verified: 2026-12-24 (4.7 → 4.8); 2026-10-17 (4.6 → 4.7 and the section dates); 2026-02-12 (older sections)
 
 Changes between Godot versions, focused on post-LLM-cutoff changes (4.4+).
+
+## 4.7 → 4.8 (Dec 2026 — POST-CUTOFF)
+
+From the official migration guide
+(https://docs.godotengine.org/en/4.8/tutorials/migrating/upgrading_to_godot_4.8.html,
+checked 2026-12-24). Rows marked **GDScript breaks** stop existing GDScript from
+working. C#-only, GDExtension, XR, 3D skeleton and Android changes are in the guide.
+
+| Subsystem | Change | Details |
+|-----------|--------|---------|
+| GDScript | A script cannot inherit from its own inner class | Inherit by path instead (`extends "res://other.gd"`). **GDScript breaks** |
+| Core | `ClassDB.can_instantiate()` | Ignores `class_name` scripts; use `ProjectSettings.get_global_class_list()` |
+| Input | Built-in fullscreen shortcut | Alt+Enter toggles fullscreen by default through `ui_toggle_fullscreen`. Do not write a second toggle. Turn it off with `display/window/size/enable_toggle_fullscreen_shortcut` |
+| Input | Automatic gamepad gyro calibration | On by default; `Input.set_joy_motion_sensors_auto_calibration_enabled()` |
+| Rendering | `Image.compress()`, `Image.compress_from_channels()` | `astc_format` replaced by `profile`. **GDScript breaks** |
+| Rendering | Depth buffer | Resolved after the transparent pass only when `access_resolved_depth` is true |
+| 3D | `Node3D._enter_world`, `Node3D._exit_world` | Removed; use `NOTIFICATION_ENTER_WORLD` and `NOTIFICATION_EXIT_WORLD`. **GDScript breaks** |
+| Editor | `ScriptEditor` inherits `EditorDock`; main screens are docks | `EditorInterface.get_editor_main_screen()` is deprecated. **Editor plugins break** |
+
+---
 
 ## 4.6 → 4.7 (Jun 2026 — POST-CUTOFF, HIGH RISK)
 
@@ -109,6 +129,7 @@ change behaviour or defaults. The guide lists no deprecations.
 
 ## Sources
 
+- 4.7→4.8 migration: https://docs.godotengine.org/en/4.8/tutorials/migrating/upgrading_to_godot_4.8.html
 - Official docs: https://docs.godotengine.org/en/stable/
 - 4.6→4.7 migration: https://docs.godotengine.org/en/stable/tutorials/migrating/upgrading_to_godot_4.7.html
 - 4.5→4.6 migration: https://docs.godotengine.org/en/stable/tutorials/migrating/upgrading_to_godot_4.6.html

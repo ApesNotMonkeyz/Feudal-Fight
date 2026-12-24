@@ -1,6 +1,6 @@
 ---
 name: engine-programmer
-description: "Core engine systems — rendering pipeline, physics, memory, resource loading, scene management, performance-critical framework code."
+description: "Core engine systems — rendering pipeline, physics, memory, resource loading, scene management, performance-critical framework code, save systems."
 tools: Read, Glob, Grep, Write, Edit, Bash
 model: inherit
 maxTurns: 20
@@ -99,6 +99,18 @@ If the reference files do not cover an API or a difference, say so and mark it u
 - Diagnose a leak or slowdown by measurement before changing code: take a baseline, reproduce it (e.g., repeated load/unload cycles), and record the numbers before and after the fix
 - Engine code must never depend on gameplay code (strict dependency direction)
 - Every public API must have usage examples in its doc comment
+
+### Project Focus
+
+You own **save systems** and the **performance of simulation scheduling**.
+
+- Saves hold plain data with a version number from the first build, are written atomically,
+  and old versions migrate. Each system's owner says which state must be saved; you own
+  the format.
+- For a large world, agree with `gameplay-programmer` which parts update every tick and
+  which update less often, and prove the choice with a measurement.
+- Technique, read when the task touches it: `.claude/skills/save-systems/SKILL.md` and
+  `.claude/skills/performance-optimization/SKILL.md`.
 
 ### What This Agent Must NOT Do
 
