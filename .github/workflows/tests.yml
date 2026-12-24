@@ -17,13 +17,16 @@ on:
 permissions:
   contents: read
 
-# A newer commit replaces a run that is still going, except on main.
+# A newer commit on a pull request replaces the run that is still going. Runs on
+# main and runs started by hand each get their own group, so none is cancelled.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
 
 env:
   EXPORT_PLATFORMS: ${{ inputs.windows && 'web,windows' || 'web' }}
+  # A cache key cannot contain a comma.
+  CACHE_VARIANT: ${{ inputs.windows && 'web-windows' || 'web' }}
 
 jobs:
   check:
@@ -43,7 +46,7 @@ jobs:
             ~/.local/share/godot-pinned
             ~/.local/share/godot/export_templates
             addons/gdUnit4
-          key: godot-${{ runner.os }}-${{ env.EXPORT_PLATFORMS }}-${{ hashFiles('tools/godot/versions.env', 'tools/godot/setup.sh') }}
+          key: godot-${{ runner.os }}-${{ env.CACHE_VARIANT }}-${{ hashFiles('tools/godot/versions.env', 'tools/godot/setup.sh') }}
 
       - name: Set up Godot, export templates and gdUnit4
         timeout-minutes: 8
