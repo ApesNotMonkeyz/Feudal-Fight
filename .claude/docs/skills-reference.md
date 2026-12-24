@@ -144,6 +144,14 @@ Coordinate multiple agents on a single feature area:
 | `/team-live-ops` | live-ops-designer + economy-designer + community-manager + analytics-engineer |
 | `/team-qa` | qa-lead + qa-tester + gameplay-programmer + producer |
 
+## Third-party skills
+
+Twenty-two vendored skills for Godot 4, game AI, assets, debugging, TDD and review sit
+beside the 75 above and are not counted in that number. See
+[third-party-skills.md](third-party-skills.md) for the list, versions and licences, and
+`CLAUDE.md` § Skill Routing for how they combine. For one list of every skill and agent, see
+[capability-catalog.md](capability-catalog.md).
+
 ## Overlap with Claude Code's bundled skills
 
 Claude Code ships its own skills, and one name collides with Claude Code Game Studios'.

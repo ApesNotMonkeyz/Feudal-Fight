@@ -301,6 +301,12 @@ under the `gap` type (GAP programming language). Using `--type gdscript` or pass
 - Grep tool: `glob: "*.gd"` ✓  |  `type: "gdscript"` ✗
 - Shell/CI: `rg --glob "*.gd"` ✓  |  `rg --type gdscript` ✗
 
+## Project Focus
+
+Technique: read `.claude/skills/godot-gdscript/SKILL.md` for parse and upgrade problems, and
+`.claude/skills/godot-signals-groups/SKILL.md` for connection problems. The project's pinned
+version wins where they describe a newer one.
+
 ## Coordination
 - Work with **godot-specialist** for overall Godot architecture
 - Work with **gameplay-programmer** for gameplay system implementation
