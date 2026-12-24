@@ -146,10 +146,11 @@ Coordinate multiple agents on a single feature area:
 
 ## Third-party skills
 
-Sixteen vendored skills for Godot 4 technique, debugging, TDD and verification sit
+Twenty-two vendored skills for Godot 4, game AI, assets, debugging, TDD and review sit
 beside the 75 above and are not counted in that number. See
 [third-party-skills.md](third-party-skills.md) for the list, versions and licences, and
-`CLAUDE.md` § Skill Routing for when to use each.
+`CLAUDE.md` § Skill Routing for how they combine. For one list of every skill and agent, see
+[capability-catalog.md](capability-catalog.md).
 
 ## Overlap with Claude Code's bundled skills
 

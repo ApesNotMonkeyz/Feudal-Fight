@@ -65,25 +65,34 @@ See `docs/COLLABORATIVE-DESIGN-PRINCIPLE.md` for full protocol and examples.
 
 ## Skill Routing
 
+**Before starting any task, match it to the table and load the skills in its row**, even if
+the user names none. Say which you are using. Full list of skills and agents, and when to use
+each: `.claude/docs/capability-catalog.md`.
+
 Claude Code Game Studios (CCGS) skills own the **workflow**: what to build, documents,
-approvals, gates. The 16 third-party skills supply **technique** while doing that work.
+approvals, gates. The 22 third-party skills supply **technique** while doing that work.
 Versions, licences and review notes: `.claude/docs/third-party-skills.md`.
 
-**Pick the workflow first, then load only the technique skills the task touches:**
+Pick the workflow first, then only the technique skills the task touches. Skills marked †
+start only when the user types them: print the command, do not try to run it.
 
 | Task | Workflow (CCGS) | Technique (third-party) |
 |---|---|---|
-| Ideas, design, planning, stories | `/brainstorm`, `/design-system`, `/create-epics`, `/create-stories` | none |
-| Architecture | `/create-architecture`, `/architecture-decision` | `godot-nodes-scenes`, `godot-signals-groups`, `godot-resources` |
-| Implement a story | `/dev-story` | `godot-gdscript`, plus the rows below that apply |
-| 2D movement, collision, animation | `/dev-story` | `godot-2d-movement`, `godot-physics`, `godot-animation` |
-| Tile maps, world generation | `/dev-story` | `procedural-gen` (algorithm), then `godot-tilemap` (painting) |
-| Save and load | `/dev-story`; `/security-audit` for tampering | `save-systems` |
+| Ideas, design, implementation planning | `/brainstorm`, `/design-system`, `/create-epics`, `/create-stories` | none |
+| Architecture, data-driven design | `/create-architecture`, `/architecture-decision` | `godot-nodes-scenes`, `godot-signals-groups`, `godot-resources` |
+| Implement a story | `/dev-story` † | `godot-gdscript`, plus the rows below that apply |
+| Top-down movement, collision, camera | `/dev-story` † | `godot-2d-movement`, `godot-physics`, `camera-systems` |
+| Tile maps, terrain, world generation | `/dev-story` † | `procedural-gen` (algorithm), then `godot-tilemap` (painting) |
+| NPC AI | `/dev-story` † | `game-ai` (choose the model), then `ai-behavior-trees-utility-ai` if it picks one |
+| Simulation: needs, production, economy | `/design-system`, `/balance-check` | `survival-crafting`, `ai-behavior-trees-utility-ai` |
+| Save and load | `/dev-story` †; `/security-audit` for tampering | `save-systems` |
+| Pixel art, assets, animation | `/art-bible`, `/asset-spec`, `/asset-audit` | `create-game-assets`, `godot-animation` |
 | Menus and HUD | `/ux-design`, `/team-ui` | `godot-ui-control` |
 | Performance | `/perf-profile` | `performance-optimization` |
 | A bug or failing test | `/bug-report` to record it | `systematic-debugging` to find the cause |
 | Test framework, CI, QA | `/test-setup`, `/qa-plan`, `/smoke-check` | `test-driven-development`, `godot-gdscript-headless-testing` |
-| Claiming work is done | `/story-done` | `verification-before-completion` |
+| Code review | `/code-review` to review | `receiving-code-review` to act on feedback |
+| Claiming work is done | `/story-done` † | `verification-before-completion` |
 
 **When instructions conflict**, the order is: the user, this file and `.claude/rules/`,
 CCGS skills, third-party skills. In particular:
@@ -100,7 +109,12 @@ CCGS skills, third-party skills. In particular:
   code you wrote in the current task; never delete existing or user-written code under it.
 - **Autoloads:** for stateless services and event buses only. `.claude/rules/gameplay-code.md`
   bans singletons for game state, so do not copy the `GameState` autoload example.
-- **Skills named but not installed** (such as `game-ai` or `platformer`): use the matching
+- **AI code samples** in `ai-behavior-trees-utility-ai` are C#. Port the design to the
+  project's language; do not add C# for it. Ask before adding an AI plugin.
+- **Art:** `/art-bible` and `/asset-spec` own style and specs, so do not create a second style
+  guide from `create-game-assets`. Ask before using a paid image tool.
+- **Review comments:** posting a reply on GitHub still needs the user's request.
+- **Skills named but not installed** (such as `level-design` or `platformer`): use the matching
   CCGS agent instead, and do not install more without asking.
 - **Subagents without the Skill tool** can Read `.claude/skills/<name>/SKILL.md`. Name the
   relevant ones in the brief.
