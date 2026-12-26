@@ -18,6 +18,7 @@ function model(kind, w, h, variant) {
     for (let y = y0; y < y1; y++) { const top = z0 + Math.round((half - Math.abs(y - mid)) * slope); for (let x = x0; x < x1; x++) for (let z = z0; z <= top; z++) put(x, y, z, z >= top - 1 ? ((x + (y >> 1)) % 5 === 0 || z === top - 1 ? b : a) : (x < x0 + 2 || x >= x1 - 2) ? null || wall : wall); } };
   const door = (x, y, hgt = 7, w2 = 3) => box(x, x + w2, y, y + 1, 0, hgt, C.door);
   const logs = (x0, x1, y0, rows, along = true) => { for (let r = 0; r < rows; r++) for (let k = 0; k < rows - r; k++) for (let x = x0; x < x1; x++) for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) put(x, y0 + r + k * 2 + i, r * 2 + j, x === x0 || x === x1 - 1 ? C.logEnd : (i + j) % 2 ? C.log : C.boardD); };
+  if (kind === 'byre') kind = 'store'; if (kind === 'smoke') kind = 'gather'; // stand-ins until they have drawings of their own
   if (kind === 'cottage') {
     const l = variant % 2 ? 3 : 5, r = W - (variant % 3 ? 3 : 6), y0 = 7, y1 = 25;
     timbered(l, r, y0, y1, 10); const dx = variant % 2 ? l + 6 : r - 11; door(dx, y1 - 1); box(variant % 2 ? dx + 7 : dx - 6, variant % 2 ? dx + 10 : dx - 3, y1 - 1, y1, 4, 7, C.glow);
@@ -43,6 +44,7 @@ function model(kind, w, h, variant) {
   } else if (kind === 'farm') {
     timbered(3, 30, 6, 24, 11, C.board); door(12, 23, 9, 6); gable(1, 32, 3, 27, 10, .95, C.thatch, C.thatchD, C.board);
     for (let y = 8; y < 24; y++) for (let x = 34; x < 47; x++) { const d = Math.hypot(x - 40, y - 16), z1 = Math.round(13 - d * 1.4); for (let z = 0; z < z1; z++) put(x, y, z, hash(x, y, z) > .5 ? C.hay : C.thatch); }
+  } else if (kind === 'stack') { for (let y = 1; y < 15; y++) for (let x = 1; x < 15; x++) { const z1 = Math.round(13 - Math.hypot(x - 8, y - 8) * 1.7); for (let z = 0; z < z1; z++) put(x, y, z, hash(x, y, z) > .5 ? C.hay : C.thatch); }
   } else if (kind === 'pile') logs(2, 14, 3, Math.min(4, variant + 1));
   return { W, H, Z: Z + 1, vox, key, chimney };
 }
@@ -112,7 +114,7 @@ function paintGround(G, r) {
       if (k === 2 && n2 > .45) { R = 168; Gc = 160; B = 146; } else if (bank) { R = 92; Gc = 78; B = 62; } else { R = 70; Gc = 118; B = 146; if (n2 > .8) { R = 92; Gc = 142; B = 166; } } snowy = bank ? 0 : k === 1 ? 0 : sn * .3; if (sn > .6 && k === 1 && n2 > .35 && !bank) { R = 176; Gc = 200; B = 212; } }
     else if (k === 3) { R = 166; Gc = 136; B = 98; if (n > .82) f *= .86; snowy = sn * .55; }
     else if (k >= 4) { const c = crop[k]; R = c[0]; Gc = c[1]; B = c[2]; if (k < 8) { if ((Y & 3) < 2) f *= k === 4 ? .8 : .87; if (k === 6 && n > .7) f *= 1.1; } else { f *= .88 + n2 * .2; } }
-    else { const fe = G.fert[i]; f *= .9 + n2 * .14; R = base[0] * (1.12 - fe * .2); Gc = base[1] * (1 + fe * .02); B = base[2] * (1.08 - fe * .2); if (y48 > 3 && y48 < 24 && n > .992) { R = 240; Gc = 226; B = 150; f = 1; } }
+    else { const fe = G.fert[i]; f *= .9 + n2 * .14; R = base[0] * (1.12 - fe * .2); Gc = base[1] * (1 + fe * .02); B = base[2] * (1.08 - fe * .2); const hh = G.height[i]; if (hh > .58) { R += 26; Gc += 8; B += 22; if (n2 > .93) { R = 150; Gc = 146; B = 136; } } else if (hh < .3) { R -= 26; Gc += 2; B -= 6; } if (y48 > 3 && y48 < 24 && n > .992) { R = 240; Gc = 226; B = 150; f = 1; } }
     if (snowy > 0 && nz(X >> 1, Y >> 1) * .5 + n2 * .5 < snowy) { const s = .97 + n * .04; R = 232 * s; Gc = 238 * s; B = 245 * s; f = k >= 4 && (Y & 3) < 1 ? .93 : 1; }
     gbuf[sy * GW + sx] = 0xff000000 | (Math.min(255, B * f) << 16) | (Math.min(255, Gc * f) << 8) | Math.min(255, R * f);
   } }
@@ -126,18 +128,11 @@ const LOAD = { wood: C.log, timber: C.logEnd, fallen: C.log, gather: [170, 60, 6
 class Folk {
   constructor() { this.list = []; this.key = ''; }
   sync(G) {
-    const key = G.version + '|' + JSON.stringify(G.hands) + '|' + G.households.map(h => h.home + ':' + Math.min(2, h.members)) + '|' + S.season(G) + '|' + [...G.buildings, ...G.fields].filter(b => b.work > 0).length; if (key === this.key) return; this.key = key;
-    const s = S.season(G), jobs = []; for (const j in G.hands) for (let k = 0; k < G.hands[j]; k++) jobs.push([j, k]);
-    const sites = [...G.buildings, ...G.fields].filter(b => b.work > 0), by = id => G.buildings.find(b => b.id === id), out = []; let n = 0;
-    G.households.forEach((h, hi) => { const home = by(h.home) || G.buildings.filter(b => b.kind === 'cottage' && b.work <= 0)[hi] || G.buildings[0];
+    const key = G.version + '|' + JSON.stringify(G.hands) + '|' + G.households.map(h => h.home + ':' + Math.min(2, h.members)) + '|' + S.season(G) + '|' + [...G.buildings, ...G.fields].filter(b => b.work > 0).length + G.areas.map(a => a.use); if (key === this.key) return; this.key = key;
+    const jobs = S.tasks(G), by = id => G.buildings.find(b => b.id === id), out = []; let n = 0;
+    G.households.forEach((h, hi) => { const home = by(h.home) || G.buildings[0];
       for (let k = 0; k < Math.min(2, h.members); k++) {
-        const old = this.list[out.length], [job, idx] = jobs[n++] || ['build', n]; let to = null, j = job;
-        const spot = f => f.tiles[(idx * 17 + k * 5) % 64];
-        if ((job === 'farm' && s % 2) || ((job === 'gather' || job === 'fallen') && s === 3)) j = 'build';
-        if (j === 'farm') { const L = G.fields.filter(f => f.work <= 0 && (s === 0 ? true : f.sow > 0)); if (L.length) to = spot(L[idx % L.length]); }
-        else if (j === 'fallen') { let b = -1, bd = 1e9; for (let i = 0; i < N * N; i++) if (G.tree[i] === 1) { const d = Math.hypot(i % N - home.x, (i / N | 0) - home.y) + hash(i, idx) * 6; if (d < bd) { bd = d; b = i; } } to = b; }
-        else if (j !== 'build') { const kd = { wood: 'camp', timber: 'camp', gather: 'gather', fish: 'fish' }[j], L = S.have(G, kd); if (L.length) to = L[idx % L.length].door; }
-        if (j === 'build' && sites.length) { const b = sites[0]; to = b.door !== undefined ? b.door : spot(b); }
+        const old = this.list[out.length], [j, at] = jobs[n++] || ['build', -1], to = at < 0 ? null : at;
         const p = old || { x: home.door % N + .5, y: (home.door / N | 0) + .5, wait: Math.random() * 3 };
         out.push(Object.assign(p, { home: home.door, to: to === null || to < 0 ? home.door : to, job: j, idle: to === null, coat: COATS[(hi * 2 + k) % 6], out: true, path: null, off: (hash(hi, k) - .5) * .5 }));
       } });
@@ -176,16 +171,20 @@ class View {
       L.push(o); }
     // Firewood stacks stand by the stores, so the stock can be seen.
     let left = G.firewood; for (const b of G.buildings.filter(q => (q.kind === 'store' || q.kind === 'hall') && q.work <= 0).reverse()) for (let y = b.y - 1; y <= b.y + b.h && left > 5; y++) for (let x = b.x - 1; x <= b.x + b.w && left > 5; x++) { const i = I(x, y); if (G.use[i] || G.path[i] || G.water[i] || G.tree[i]) continue; const lv = Math.min(3, Math.floor(left / 12)); left -= 40; const sp = sprite('pile', 1, 1, lv, r, sn, 1), [u, v] = this.corner(x, y, 1, 1); L.push({ d: u + v + 1, sp, x: (u - v) * 16 - 16, y: (u + v) * 8 - sp.Z, w: sp.w, h: sp.h }); }
+    // Hay stands in stacks by the farm, and the herd is out on its grazing, so both can be counted.
+    const farm = G.buildings.find(b => b.kind === 'farm'); let hay = G.hay; for (let y = farm.y - 2; y < farm.y + 5 && hay > 8; y++) for (let x = farm.x - 2; x < farm.x + 5 && hay > 8; x++) { const i = I(x, y); if (G.use[i] || G.path[i] || G.water[i] || G.tree[i] || (x + y) % 2) continue; hay -= 24; const sp = sprite('stack', 1, 1, 0, r, sn, 1), [u, v] = this.corner(x, y, 1, 1); L.push({ d: u + v + 1, sp, x: (u - v) * 16 - 16, y: (u + v) * 8 - sp.Z, w: sp.w, h: sp.h }); }
+    const past = G.areas.filter(a => a.use === 'graze'), T = []; if (s < 3 && past.length) for (let i = 0; i < N * N; i++) if (G.area[i] === past[0].id && Math.hypot(i % N - past[0].x, (i / N | 0) - past[0].y) < 6 && !G.use[i] && !G.tree[i] && !G.water[i]) T.push(i);
+    for (let k = 0; k < G.herd; k++) { const c = T.length ? T[Math.floor(hash(k, G.day >> 1, 3) * T.length)] : I(farm.x + 1 + k % 4, farm.y + 4 + (k >> 2)), [u, v] = toView(r, c % N + .5, (c / N | 0) + .5); L.push({ d: u + v, cow: k + 1, u, v }); }
     this.objects = L.sort((a, b) => a.d - b.d);
   }
   draw(G, dt, mult) {
-    this.t += dt; const g = this.g, W = this.cv.width, H = this.cv.height, key = [G.seed, G.version, G.day, this.r].join(), ob = key + (G.treeVersion || 0) + Math.floor(G.firewood / 12);
+    this.t += dt; const g = this.g, W = this.cv.width, H = this.cv.height, key = [G.seed, G.version, G.day, this.r].join(), ob = key + (G.treeVersion || 0) + Math.floor(G.firewood / 12) + ',' + Math.floor(G.hay / 24) + ',' + G.herd + G.areas.map(a => a.use);
     if (key !== this.gk || this.dirty) { paintGround(G, this.r); this.gk = key; } if (ob !== this.ok || this.dirty) { this.build(G); this.ok = ob; } this.dirty = false;
     this.folk.sync(G); this.folk.step(G, dt, mult);
     const [ox, oy] = this.origin(); g.fillStyle = '#1d2a30'; g.fillRect(0, 0, W, H); g.drawImage(ground, ox - N * 16, oy);
-    if (this.hint) this.ring(this.hint, ox, oy);
+    if (this.hint) this.ring(this.hint, ox, oy); if (this.area) this.edge(G, this.area, ox, oy);
     const P = this.folk.list.filter(p => !p.hidden).map(p => { const [u, v] = toView(this.r, p.x, p.y); return { d: u + v, p, x: Math.round((u - v) * 16), y: Math.round((u + v) * 8) }; }).sort((a, b) => a.d - b.d); let k = 0;
-    for (const o of this.objects) { while (k < P.length && P[k].d < o.d) this.person(P[k++], ox, oy); if (o.stump) { const x = Math.round(ox + (o.u - o.v) * 16), y = Math.round(oy + (o.u + o.v) * 8); g.fillStyle = '#6b4a32'; g.fillRect(x - 2, y - 2, 4, 3); g.fillStyle = '#cfa36c'; g.fillRect(x - 2, y - 3, 4, 1); continue; }
+    for (const o of this.objects) { while (k < P.length && P[k].d < o.d) this.person(P[k++], ox, oy); if (o.cow) { this.cow(o, ox, oy); continue; } if (o.stump) { const x = Math.round(ox + (o.u - o.v) * 16), y = Math.round(oy + (o.u + o.v) * 8); g.fillStyle = '#6b4a32'; g.fillRect(x - 2, y - 2, 4, 3); g.fillStyle = '#cfa36c'; g.fillRect(x - 2, y - 3, 4, 1); continue; }
       const x = Math.round(ox + o.x), y = Math.round(oy + o.y); if (x > W || y > H || x + o.w < 0 || y + o.h < 0) continue; g.drawImage(o.sp.cv, x, y); }
     while (k < P.length) this.person(P[k++], ox, oy);
     if (G.today ? G.today.burning : S.season(G) === 0) for (const o of this.objects) if (o.smoke && (o.b.kind === 'hall' || G.households.some(h => h.home === o.b.id) || o.b.kind === 'cottage')) for (let i = 0; i < 6; i++) { const t = (this.t * .22 + i / 6 + o.b.id * .37) % 1, x = Math.round(ox + o.smoke[0] + Math.sin(t * 5 + o.b.id) * 2 + t * 7), y = Math.round(oy + o.smoke[1] - t * 22), z = t < .5 ? 3 : t < .85 ? 2 : 1; g.fillStyle = t < .4 ? '#d8d6d2' : '#b9b9b8'; g.fillRect(x, y, z, z); }
@@ -195,6 +194,10 @@ class View {
   person(o, ox, oy) { const g = this.g, x = ox + o.x, y = oy + o.y, p = o.p, w = p.wait > 0 ? 0 : Math.floor((p.walk || 0) * 7) % 2, c = p.coat, work = p.wait > 0 && !p.out; const bob = work ? Math.floor(this.t * 3 + p.off * 9) % 2 : 0;
     g.fillStyle = 'rgba(30,30,20,.25)'; g.fillRect(x - 3, y, 6, 2); g.fillStyle = '#3c2c22'; g.fillRect(x - 2, y - 2, 1, w ? 2 : 3); g.fillRect(x + 1, y - 2, 1, w ? 3 : 2); g.fillStyle = `rgb(${c})`; g.fillRect(x - 2, y - 7 + bob, 4, 5 - bob); g.fillStyle = `rgb(${c.map(v => v * .72 | 0)})`; g.fillRect(x + 1, y - 7 + bob, 1, 5 - bob); g.fillStyle = '#e4b88e'; g.fillRect(x - 1, y - 10 + bob, 3, 3); g.fillStyle = '#5a3e2a'; g.fillRect(x - 1, y - 11 + bob, 3, 1);
     if (!p.out && !p.idle && !(p.wait > 0)) { const l = LOAD[p.job]; if (l) { g.fillStyle = `rgb(${l})`; g.fillRect(x - 3, y - 9, 6, 2); } } }
+  cow(o, ox, oy) { const g = this.g, x = Math.round(ox + (o.u - o.v) * 16), y = Math.round(oy + (o.u + o.v) * 8), f = o.cow % 2 ? 1 : -1, eat = Math.sin(this.t * .8 + o.cow * 2) > 0 ? 2 : 0, c = ['#7a4e34', '#d9cdb8', '#4a3a34'][o.cow % 3], q = (a, b, w, h, k) => { g.fillStyle = k; g.fillRect(f > 0 ? x + a : x - a - w, y + b, w, h); };
+    q(-6, 0, 12, 2, 'rgba(30,30,20,.25)'); for (const a of [-5, -3, 2, 4]) q(a, -3, 1, 4, '#33261f'); q(-6, -9, 11, 6, c); q(-6, -4, 11, 1, 'rgba(0,0,0,.25)'); q(-3, -8, 3, 3, o.cow % 3 === 1 ? '#7a4e34' : '#e6dcc8'); q(5, -10 + eat * 2, 4, 4, c); q(8, -8 + eat * 2, 1, 2, '#e0b8a0'); q(6, -11 + eat * 2, 1, 1, '#efe6d0'); }
+  edge(G, id, ox, oy) { const g = this.g; g.fillStyle = '#ffd27a'; for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) { if (G.area[I(x, y)] !== id) continue; for (const [dx, dy, ax, ay, bx, by] of [[0, -1, 0, 0, 1, 0], [1, 0, 1, 0, 1, 1], [0, 1, 0, 1, 1, 1], [-1, 0, 0, 0, 0, 1]]) { if (G.area[I(x + dx, y + dy)] === id) continue; for (let k = 0; k < 8; k++) { const [u, v] = toView(this.r, x + ax + (bx - ax) * k / 8, y + ay + (by - ay) * k / 8); g.fillRect(Math.round(ox + (u - v) * 16), Math.round(oy + (u + v) * 8), 2, 1); } } } }
+  ground(px, py) { const [ox, oy] = this.origin(), a = (px / this.zoom - ox) / 16, b = (py / this.zoom - oy) / 8, [x, y] = toWorld(this.r, (a + b) / 2, (b - a) / 2); return x >= 0 && y >= 0 && x < N && y < N ? I(x | 0, y | 0) : -1; }
   ring(s, ox, oy) { const g = this.g, x = s.x + 1 + (hash(s.x, s.y) - .5) * 4, y = s.y + 1 + (hash(s.y, s.x) - .5) * 4; for (let a = 0; a < 64; a++) { if ((a + Math.floor(this.t * 5)) % 4 > 1) continue; const t = a / 64 * 6.283, [u, v] = toView(this.r, x + Math.cos(t) * 5, y + Math.sin(t) * 5); g.fillStyle = '#ffd27a'; g.fillRect(Math.round(ox + (u - v) * 16) - 1, Math.round(oy + (u + v) * 8), 3, 2); } }
   pick(px, py) { const x = Math.floor(px / this.zoom), y = Math.floor(py / this.zoom), [ox, oy] = this.origin(); for (let i = this.objects.length - 1; i >= 0; i--) { const o = this.objects[i]; if (!o.b) continue; const a = x - Math.round(ox + o.x), b = y - Math.round(oy + o.y); if (a >= 0 && b >= 0 && a < o.w && b < o.h && o.sp.data[(b * o.w + a) * 4 + 3]) return o.b.id; } return 0; }
 }

@@ -13,6 +13,9 @@ natural way that is new in each playthrough. The rest of this document is how, a
 
 All numbers are starting values. None has been playtested.
 
+> **Proposed change, not approved:** `land-and-council.md` would replace rules 1 to 6 and the tables of
+> ways, after the user found them too much like pressing buttons.
+
 ## Overview
 
 The player governs through **needs** and **ways**. A need is something the village lacks or wants

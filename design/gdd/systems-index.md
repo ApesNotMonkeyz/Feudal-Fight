@@ -24,6 +24,7 @@ Neighbour, `Alpha` is The Region, `Full Vision` is the rest.
 | 4 | Farming and Food | Economy | MVP | Approved | design/gdd/farming-and-food.md | Time and Seasons, World Map, Households |
 | 5 | Buildings and Production | Economy | MVP | Approved | design/gdd/buildings-and-production.md | World Map, Households |
 | 17 | Settlement Growth | Gameplay | MVP | Approved | design/gdd/settlement-growth.md | World Map, Households, Buildings and Production |
+| 18 | Land and Council | Gameplay | MVP | In Review | design/gdd/land-and-council.md | 1 to 5, 17 |
 | 6 | Town Interface (inferred) | UI | MVP | Not Started | — | 1 to 5, 17 |
 | 7 | Save and Load (inferred) | Persistence | MVP | Not Started | — | 1 to 5, 17 |
 | 8 | Rival Lords | Gameplay | Vertical Slice | Not Started | — | 1 to 5, 17 |
@@ -37,6 +38,7 @@ Neighbour, `Alpha` is The Region, `Full Vision` is the rest.
 | 16 | Onboarding (inferred) | Meta | Full Vision | Not Started | — | 6 |
 
 "In Review" means drafted and waiting for the user. Only the user moves a system to `Approved`.
+System 18 answers the user's feedback on the first test, and would change systems 4, 5 and 17.
 
 ## Briefs for Systems Not Yet Designed
 
@@ -114,7 +116,7 @@ result as never having saved.
 
 | Metric | Count |
 |---|---|
-| Total systems | 17 |
-| Documents drafted | 6 |
+| Total systems | 18 |
+| Documents drafted | 7 |
 | Documents approved | 6 |
-| MVP systems drafted | 6 of 8 |
+| MVP systems drafted | 7 of 9 |

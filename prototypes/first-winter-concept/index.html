@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- PROTOTYPE - NOT FOR PRODUCTION. Question: is it tense and satisfying to steer a hamlet through one winter without placing anything? -->
+<!-- PROTOTYPE - NOT FOR PRODUCTION. Question: does giving land a purpose, under uncertain weather and with too few hands, feel like strategy? -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First Winter</title>
-<meta name="claude:search" content="A playable isometric pixel strategy game about a medieval hamlet. The player chooses what the village needs and how to get it, and the villagers decide where buildings, fields and paths go. Survive one year and its winter. A city builder and survival game prototype.">
+<meta name="claude:search" content="A playable isometric pixel strategy game about a medieval hamlet. Each season the player decides what every stretch of land is for, how to share out too few hands, and which risks to take with the weather. Villagers choose where buildings and fields go. A feudal town builder and winter survival prototype.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Pixelify+Sans:wght@500;600&display=swap">
 <style>
 :root{color-scheme:dark;--wood:#2a1d16;--wood2:#38281e;--line:#5a4231;--ink:#f3e6ca;--dim:#c9b596;--fire:#f09440;--good:#a9c76a;--bad:#ff9a7a}
@@ -41,28 +41,46 @@ button[aria-pressed=true]{background:var(--fire);color:#2a1608;border-color:var(
 #folk div{background:var(--wood2);padding:8px;border-radius:3px}
 #folk b{display:block;font-size:23px}
 #folk span{color:var(--dim);font-size:15px}
-#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:sticky;top:-14px;background:var(--wood);padding:8px 0;margin:-8px 0;z-index:1}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 #tabs button[aria-selected=true]{background:var(--ink);color:var(--wood);border-color:var(--ink);font-weight:700}
-#side section[hidden]{display:none}
-.need{border:2px solid var(--line);border-radius:4px;margin-bottom:8px;background:var(--wood2)}
-.need>button{width:100%;border:0;background:none;text-align:left;display:grid;grid-template-columns:22px 1fr auto;gap:2px 8px;align-items:center;padding:9px 10px}
-.need>button b{font-size:19px}
-.need small{grid-column:2/4;color:var(--dim);font-size:15px}
-.need svg{width:20px;height:20px}
-.bar{grid-column:2/4;height:8px;background:#1a110c;border-radius:2px;overflow:hidden}
-.bar i{display:block;height:100%}
-.ways{padding:0 10px 10px;display:grid;gap:8px}
-.ways>p{margin:0;color:var(--dim);font-size:16px}
-.way{background:var(--wood);border-radius:3px;padding:10px}
-.way h3{font-size:18px;margin-bottom:4px}
-.way dl{display:grid;grid-template-columns:58px 1fr;gap:1px 8px;margin:0 0 8px;font-size:16px;line-height:1.3}
-.way dt{color:var(--dim)}.way dd{margin:0}
-.way button{width:100%}
-.way .no{margin:0;color:var(--bad);font-size:16px}
-.job{display:grid;grid-template-columns:1fr 44px 58px 44px;gap:6px;align-items:center;margin-bottom:6px}
-.job span{text-align:center}
-.job button{padding:0;font-size:22px}
-.job small{display:block;color:var(--dim);font-size:14px;line-height:1.15}
+#side section[hidden],#council[hidden]{display:none}
+#council{border:2px solid var(--fire);border-radius:4px;padding:12px}
+#council p{margin:6px 0}
+#council ul{margin:6px 0;padding-left:18px;color:var(--dim);font-size:16px}
+#council .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.go{background:var(--fire);color:#2a1608;border-color:var(--fire);font-weight:700}
+#ahead table{width:100%;border-collapse:collapse;table-layout:fixed}
+#ahead th{font-weight:400;color:var(--dim);font-size:15px;text-align:left;padding:2px 4px 2px 0;line-height:1.2}
+#ahead td{padding:2px 4px 6px 0;line-height:1.1}
+#ahead td b{font-size:18px;white-space:nowrap;display:block}
+#ahead td span{font-size:14px;color:var(--dim)}
+#ahead tr>:first-child{width:72px;color:var(--ink)}
+.plus{color:var(--good)}.minus{color:var(--bad)}
+.note{color:var(--dim);font-size:16px;margin:6px 0 0}
+.land{border:2px solid var(--line);border-radius:4px;margin-bottom:8px;background:var(--wood2)}
+.land.on{border-color:var(--fire)}
+.land .top{display:grid;grid-template-columns:minmax(0,1fr) 44px 26px 44px;align-items:center;gap:4px;padding-right:6px}
+.land .top>button:first-child{border:0;background:none;text-align:left;padding:8px 10px;line-height:1.25}
+.land b{font-size:19px;display:block}
+.land small{color:var(--dim);font-size:15px;display:block}
+.land em{font-style:normal;color:var(--fire);font-weight:700}
+.step{padding:0;font-size:22px}
+.n{text-align:center;font-weight:700}
+.uses{padding:4px 10px 10px;display:grid;gap:6px}
+.use{display:block;width:100%;text-align:left;line-height:1.3;padding:8px 10px;background:var(--wood)}
+.use strong{display:block;font-size:18px}
+.use[aria-pressed=true]{background:var(--wood);color:var(--ink);border-color:var(--fire);box-shadow:inset 6px 0 var(--fire);padding-left:16px}
+.use span{font-size:16px;color:var(--dim);display:block}
+.use i{font-style:normal;display:grid;grid-template-columns:repeat(3,1fr);font-size:16px;margin-top:3px}
+.fields{display:grid;grid-template-columns:1fr 44px 58px 44px;align-items:center;gap:4px}
+.stock{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:0 0 10px}
+.stock dd{margin:0;text-align:right;font-weight:700}
+.wk{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:4px}
+.wk h3{font-size:18px}.wk p{margin:0;font-size:16px;color:var(--dim)}.wk .no{color:var(--bad)}
+.tag{position:absolute;transform:translate(-50%,-50%);background:rgba(42,29,22,.86);border:1px solid var(--line);border-radius:3px;padding:2px 7px;font-size:15px;line-height:1.15;text-align:center;pointer-events:none;white-space:nowrap}
+.tag b{display:block;font-weight:500;color:var(--fire)}
+#card .opt{display:block;width:100%;text-align:left;margin-top:10px;line-height:1.3;padding:10px 14px}
+#card .opt strong{display:block;font-size:19px}#card .opt span{color:var(--dim)}
 #log{list-style:none;margin:0;padding:0;font-size:16px}
 #log li{padding:5px 0;border-top:1px solid var(--line)}
 #log time{color:var(--dim)}#log .bad{color:var(--bad)}#log .good{color:var(--good)}
@@ -88,44 +106,77 @@ button[aria-pressed=true]{background:var(--fire);color:#2a1608;border-color:var(
   <div id="toast" aria-live="polite"></div>
   <div id="cam" class="float"><button id="tl" aria-label="Turn the view left">↶</button><button id="tr" aria-label="Turn the view right">↷</button><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div>
   <div id="info" class="float" hidden></div>
+  <div id="tags"></div>
 </main>
 <aside id="side">
   <div id="folk"></div>
-  <div id="tabs" role="tablist"><button id="t-need" role="tab" data-tab="need">Needs</button><button id="t-hand" role="tab" data-tab="hand">Hands</button><button id="t-news" role="tab" data-tab="news">News</button></div>
-  <section id="p-need"><h2>What does the village need?</h2><div id="needs"></div></section>
-  <section id="p-hand"><h2>Who works where?</h2><div id="jobs"></div></section>
-  <section id="p-news"><h2>What has happened</h2><ul id="log"></ul></section>
+  <div id="council" hidden></div>
+  <section id="ahead"></section>
+  <div id="tabs" role="tablist"><button id="t-land" role="tab" data-tab="land">Land</button><button id="t-store" role="tab" data-tab="store">Stores</button><button id="t-news" role="tab" data-tab="news">News</button></div>
+  <section id="p-land"></section>
+  <section id="p-store"></section>
+  <section id="p-news"><ul id="log"></ul></section>
 </aside>
 <div id="sheet"><div id="card" role="dialog" aria-modal="true"></div></div>
 <script src="sim.js"></script>
 <script src="view.js"></script>
 <script>
 {
-const S = window.Sim, $ = id => document.getElementById(id), KEY = 'ff-first-winter-1';
-let G, speed = 0, acc = 0, open = 'food', last = performance.now(), dirty = true;
+const S = window.Sim, $ = id => document.getElementById(id), KEY = 'ff-first-winter-2';
+let G, speed = 0, acc = 0, open = 0, look = null, lookAt = 0, lookKey = '', last = performance.now(), dirty = true;
 const view = new FWView($('map'));
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(G)); } catch {} };
 const wordSeed = () => ['oak', 'fen', 'wolf', 'mill', 'crow', 'moss', 'barley', 'stone', 'frost', 'heron'][Math.random() * 10 | 0] + '-' + (100 + Math.random() * 900 | 0);
 
-function start(game) { G = game; const h = G.buildings[0]; view.cx = h.x + 1.5; view.cy = h.y + 1.5; view.sel = 0; view.hint = null; view.folk.list = []; view.folk.key = ''; view.dirty = true; open = 'food'; $('info').hidden = true; $('side').scrollTop = 0; $('toast').textContent = ''; dirty = true; }
-function setSpeed(n) { speed = G.over ? 0 : n; for (const k of [0, 1, 2, 4]) $('s' + k).setAttribute('aria-pressed', k === speed); }
-const MARK = r => r >= 1 ? ['#a9c76a', '<path d="M3 11l5 5 9-12" fill="none" stroke="#a9c76a" stroke-width="3.5"/>'] : r >= .5 ? ['#f0c050', '<path d="M10 2l9 16H1z" fill="#f0c050"/><path d="M10 7v6M10 15v2" stroke="#2a1d16" stroke-width="2"/>'] : ['#ff8a66', '<path d="M6 1h8l5 5v8l-5 5H6l-5-5V6z" fill="#ff8a66"/><path d="M10 5v6M10 13v2" stroke="#2a1d16" stroke-width="2.4"/>'];
-
+function start(game) { G = game; const h = G.buildings[0]; view.cx = h.x + 1.5; view.cy = h.y + 1.5; view.sel = 0; view.hint = null; view.folk.list = []; view.folk.key = ''; view.dirty = true; open = 0; look = null; lookKey = ''; view.area = 0; $('info').hidden = true; $('side').scrollTop = 0; $('toast').textContent = ''; dirty = true; }
+function overview() { const on = G.council; if (on === wide) return; wide = on; if (on) { zoomWas = view.zoom; view.zoom = 1; const h = G.buildings[0]; view.cx = h.x + 1.5; view.cy = h.y + 1.5; } else view.zoom = Math.max(zoomWas, 2); view.resize(); }
+let wide = false, zoomWas = 2;
+function setSpeed(n) { speed = G.over || G.council || G.matter ? 0 : n; for (const k of [0, 1, 2, 4]) $('s' + k).setAttribute('aria-pressed', k === speed); }
+const num = v => Math.round(v), USE = { none: 'Left alone', barley: 'Barley', rye: 'Rye', peas: 'Peas', hay: 'Hay meadow', graze: 'Grazing', coppice: 'Cut with care', fell: 'Felling', gather: 'Gather and hunt', fish: 'Fishing' };
+const LIE = { low: 'low ground', mid: 'gentle slope', high: 'high ground' }, soilWord = f => f > 72 ? 'rich soil' : f > 52 ? 'fair soil' : f > 38 ? 'thin soil' : 'poor soil';
+const chance = p => p > .97 ? 'certain' : p > .55 ? 'likely' : p > .3 ? 'may be' : p > .02 ? 'unlikely' : 'ruled out';
+const cell = (v, p, die, early) => v === undefined ? '<td><span>ruled out</span></td>' : `<td><b class="px ${v < 0 ? 'minus' : 'plus'}">${v < 0 ? num(-v) + ' short' : num(v) + ' left'}</b><span>${chance(p)}${early >= 0 && early !== undefined ? `<br><span class="minus">hunger in ${S.SEASONS[early].toLowerCase()}</span>` : ''}${die ? `<br><span class="minus">${die} may die</span>` : ''}</span></td>`;
+function outlook(force) {
+  const key = JSON.stringify([G.hands, G.areas.map(a => [a.use, a.want, a.ditch]), G.ration, G.heat, G.herd, G.version, G.seed, G.households.length]), now = performance.now();
+  if (key === lookKey && !force && (lookDay === G.day || now - lookAt < 900 && speed)) return; if (speed && now - lookAt < 500 && look) return;
+  look = S.outlook(G); lookKey = key; lookDay = G.day; lookAt = now;
+}
+let lookDay = -1, lastSpeed = 1;
 function ui() {
-  dirty = false; const s = S.season(G), d = G.day % 12 + 1, w = S.wellbeing(G);
+  dirty = false; const s = S.season(G), d = G.day % 12 + 1, w = S.wellbeing(G), F = S.free(G); outlook();
   $('season').textContent = S.SEASONS[s]; $('when').textContent = `Day ${d} of 12, year ${(G.day / 48 | 0) + 1}`;
-  $('folk').innerHTML = `<div><b class="px">${S.people(G)}</b><span>people</span></div><div><b class="px">${S.free(G)}</b><span>free hands of ${S.workers(G)}</span></div><div><b class="px" style="color:${w < 30 ? 'var(--bad)' : w < 55 ? '#f0c050' : 'var(--good)'}">${Math.round(w)}</b><span>${w < 30 ? 'suffering' : w < 55 ? 'struggling' : 'wellbeing'}</span></div>`;
-  const list = S.needs(G); ui.list = list;
-  $('needs').innerHTML = list.map(n => { const [c, m] = MARK(n.ratio), on = n.id === open;
-    return `<div class="need"><button id="n-${n.id}" data-need="${n.id}" aria-expanded="${on}"><svg viewBox="0 0 20 20" aria-hidden="true">${m}</svg><b class="px">${n.name}</b><b class="px">${n.have}</b><small>${n.unit}</small><span class="bar"><i style="width:${Math.min(100, n.ratio * 100)}%;background:${c}"></i></span></button>` +
-      (on ? `<div class="ways"><p>${n.note}</p>` + n.ways.map((q, i) => `<div class="way" data-way="${i}"><h3>${q.title}</h3><dl><dt>Costs</dt><dd>${q.cost}</dd><dt>Gives</dt><dd>${q.gives}</dd><dt>Helps</dt><dd>${q.starts}</dd>${q.where ? `<dt>Where</dt><dd>${q.where}</dd>` : ''}<dt>Catch</dt><dd>${q.catch}</dd></dl>${q.no ? `<p class="no">${q.no}</p>` : `<button id="w-${n.id}-${q.id}" data-go="${i}">${q.toggle ? 'Change it back' : 'Do this'}</button>`}</div>`).join('') + '</div>' : '') + '</div>'; }).join('');
-  const rest = { farm: s % 2 ? 'nothing to do, helps build' : s ? 'harvest' : 'plough and sow', gather: s === 3 ? 'nothing grows, helps build' : '', fallen: s === 3 ? 'under snow, helps build' : '' };
-  $('jobs').innerHTML = Object.entries(S.JOBS).map(([j, name]) => { const p = S.places(G, j), h = G.hands[j]; return p || h ? `<div class="job"><div>${name}<small>${rest[j] || ''}</small></div><button id="j-${j}-m" data-job="${j}" data-d="-1" aria-label="Fewer hands: ${name}" ${h ? '' : 'disabled'}>−</button><span>${h} of ${p}</span><button id="j-${j}-p" data-job="${j}" data-d="1" aria-label="More hands: ${name}" ${h < p && S.free(G) > 0 ? '' : 'disabled'}>+</button></div>` : ''; }).join('') +
-    `<div class="job"><div>Fields to sow<small>next in ${s === 0 ? 'this' : 'the coming'} spring</small></div><button id="j-sow-m" data-sow="-1" aria-label="Sow fewer fields" ${G.sowGoal ? '' : 'disabled'}>−</button><span>${G.sowGoal} of ${G.fields.filter(f => !f.work).length}</span><button id="j-sow-p" data-sow="1" aria-label="Sow more fields" ${G.sowGoal < G.fields.filter(f => !f.work).length ? '' : 'disabled'}>+</button></div><p style="margin:4px 0;color:var(--dim);font-size:16px">Free hands build and clear land.</p>`;
-  $('t-hand').textContent = S.free(G) ? `Hands · ${S.free(G)}` : 'Hands';
-  $('log').innerHTML = G.log.slice(-14).reverse().map(l => `<li class="${l.tone}"><time>${S.SEASONS[(l.day / 12 | 0) % 4]} ${l.day % 12 + 1}</time> ${l.text}</li>`).join('');
-  info();
+  $('folk').innerHTML = `<div><b class="px">${S.people(G)}</b><span>people</span></div><div><b class="px">${F}</b><span>free hands of ${S.workers(G)}</span></div><div><b class="px" style="color:${w < 30 ? 'var(--bad)' : w < 55 ? '#f0c050' : 'var(--good)'}">${num(w)}</b><span>${w < 30 ? 'suffering' : w < 55 ? 'struggling' : 'wellbeing'}</span></div>`;
+  $('council').hidden = !G.council; overview();
+  if (G.council) { const sg = G.says.sky, words = s === 0 ? S.SAY.sky[sg][0] : s === 1 ? S.SAY.sky[sg][1] : s === 2 ? S.SAY.cold[G.says.cold] : 'Snow is falling. What is in the stores is what there is.';
+    $('council').innerHTML = `<h2>The ${S.SEASONS[s].toLowerCase()} council</h2>${(G.report || []).length ? `<ul>${G.report.map(r => `<li>${r}</li>`).join('')}</ul>` : ''}<p>${words}${s < 2 ? ` They are right about ${s ? 'six years in seven' : 'two years in three'}.` : s === 2 ? ' They are right about seven years in ten.' : ''}</p><p class="note">${['Decide what each stretch of land is for this year. Seed goes into the ground now and cannot be taken back.', 'Hay is cut now. Weeding makes the crop up to a fifth bigger.', 'What is not harvested in 12 days is lost to the snow.', 'Little grows. Decide what must last, and for whom.'][s]}</p><div class="row"><button id="c-elder">Let the elder share out the hands</button><button id="c-go" class="go">Begin ${S.SEASONS[s].toLowerCase()}</button></div>`; }
+  const hayN = S.hayNeed(G), O = look, wv = O.sky, main = Object.values(wv).sort((p, q) => q.p - p.p)[0], hayV = s === 3 ? G.hay - hayN : main.hay;
+  $('ahead').innerHTML = `<h2>If this plan holds until spring</h2><table><tr><th>Food</th><th>wet year</th><th>fair year</th><th>dry year</th></tr><tr><th></th>${['wet', 'fair', 'dry'].map(k => cell(wv[k] && wv[k].food, wv[k] && wv[k].p, wv[k] && wv[k].deaths, wv[k] && wv[k].early)).join('')}</tr><tr><th>Firewood</th><th>mild winter</th><th>normal</th><th>hard winter</th></tr><tr><th></th>${['mild', 'normal', 'hard'].map(k => cell(O.cold[k].fuel, O.cold[k].p)).join('')}</tr></table><p class="note">${G.herd ? hayV < 0 ? `Hay will be <span class="minus">${num(-hayV)} short</span> for ${G.herd} cattle.` : `There will be hay enough for all ${G.herd} cattle.` : 'There are no cattle left.'} To start next year well, about ${num(main.seed + 8 * S.people(G))} food should be left, for seed and the lean weeks of spring.</p>`;
+  const wait = 12 - G.day % 12;
+  $('p-land').innerHTML = G.areas.map(a => { const L = S.land(G, a), on = a.id === open, n = G.hands[a.id], fs = S.fieldsOf(G, a), idle = a.use === 'none' || a.use === 'graze', kind = a.type === 'wood' ? (L.trees < a.trees0 * .4 ? 'felled wood' : 'wood') + ' on ' + LIE[a.level] : LIE[a.level];
+    return `<div class="land ${on ? 'on' : ''}" data-area="${a.id}"><div class="top"><button id="a-${a.id}" data-open="${a.id}" aria-expanded="${on}"><b class="px">${a.name}</b><small>${kind}, ${soilWord(S.fertOf(G, a))}, ${a.dist < 12 ? 'near' : a.dist < 16 ? 'a fair walk' : 'far'}</small><em>${USE[a.use]}${S.CROPS[a.use] ? `, ${a.want} ${a.want === 1 ? 'field' : 'fields'}` : ''}</em>${status(a, fs, s)}</button>${idle ? '' : `<button class="step" id="h-${a.id}-m" data-h="${a.id}" data-d="-1" aria-label="Fewer hands at ${a.name}" ${n ? '' : 'disabled'}>−</button><span class="n">${n}</span><button class="step" id="h-${a.id}-p" data-h="${a.id}" data-d="1" aria-label="More hands at ${a.name}" ${F > 0 ? '' : 'disabled'}>+</button>`}</div>${on ? usesHtml(a, wait) : ''}</div>`; }).join('') + `<p class="note">Free hands build, or bring in fallen wood. Hands moved in the middle of a season lose that day.</p>`;
+  const P = S.project(G), W = ui.works = S.works(G), eat = S.people(G) * G.ration;
+  $('p-store').innerHTML = `<dl class="stock"><dt>Food, for ${Math.floor(S.foodSum(G) / Math.max(1, eat))} days</dt><dd>${num(S.foodSum(G))}</dd>${Object.entries(G.food).filter(e => e[1] >= 1).map(([k, v]) => `<dt class="note" style="margin:0">${{ grain: 'Grain', peas: 'Peas', forage: 'Berries and game', fish: 'Fish', milk: 'Milk', meat: 'Meat' }[k]}</dt><dd class="note" style="margin:0">${num(v)}</dd>`).join('')}<dt>Firewood</dt><dd>${num(G.firewood)}</dd><dt>Timber</dt><dd>${num(G.timber)}</dd><dt>Hay</dt><dd>${num(G.hay)}</dd><dt>Cattle</dt><dd>${G.herd}</dd></dl>
+    <div class="wk"><h3>The herd</h3><p>Each cow gives milk while it grazes, helps the plough, and eats 2 hay a day in winter. Slaughtered, it is 28 meat, which keeps badly in warm weather.</p><button id="s-cow" ${G.herd ? '' : 'disabled'}>Slaughter one</button></div>
+    <div class="wk"><h3>Meals</h3><p>${G.ration < 1 ? 'People get three quarters of what they need, and weaken day by day.' : `Everyone eats their fill. Three quarters would save ${num(S.people(G) / 4)} food a day, and wear people down.`}</p><button id="s-ration">${G.ration < 1 ? 'Go back to full meals' : 'Eat three quarters'}</button></div>
+    <div class="wk"><h3>Hearths</h3><p>${G.heat < 1 ? 'Homes burn half of what they need. In winter that kills.' : 'Homes are heated properly.'}</p><button id="s-heat">${G.heat < 1 ? 'Heat homes properly' : 'Burn half as much'}</button></div>
+    <h2 style="margin-top:12px">What to build next</h2>${P ? `<p class="note">${P.kind ? S.KINDS[P.kind].name : 'Ditches'}: ${Math.ceil(P.work)} days of work left.${F ? '' : ' Nobody is free to do it.'}</p>` : ''}${W.map((q, i) => `<div class="wk" data-work="${i}"><h3>${q.title}</h3><p>${q.cost}. ${q.text}</p>${q.no ? `<p class="no">${q.no}</p>` : `<button id="b-${q.id}" data-build="${i}">Have it built</button>`}</div>`).join('')}`;
+  $('t-land').textContent = F ? `Land · ${F}` : 'Land';
+  $('log').innerHTML = G.log.slice(-18).reverse().map(l => `<li class="${l.tone}"><time>${S.SEASONS[(l.day / 12 | 0) % 4]} ${l.day % 12 + 1}</time> ${l.text}</li>`).join('');
+  $('tags').innerHTML = G.areas.map(a => `<div class="tag" data-tag="${a.id}">${a.name}<b>${USE[a.use]}</b></div>`).join(''); view.area = open; info();
+}
+function status(a, fs, s) {
+  const c = S.CROPS[a.use]; let t = '';
+  if (c && s === 0) t = `${num(fs.reduce((q, f) => q + f.sow, 0) / a.want * 100)}% sown`; else if (c && s === 1) t = `${num(fs.filter(f => f.sow).reduce((q, f) => q + f.care, 0) / Math.max(1, fs.filter(f => f.sow).length) * 100)}% weeded`; else if (s === 2 && fs.some(f => f.sow)) t = `${num(fs.reduce((q, f) => q + f.left, 0) / fs.reduce((q, f) => q + 64 * f.sow, 0) * 100)}% still standing`;
+  else if (a.use === 'hay') t = s === 1 || s === 2 ? `${num(a.hay)} hay left to cut` : 'Cut in summer'; else if (a.use === 'fell' || a.use === 'coppice') t = `${num(S.land(G, a).trees / Math.max(1, a.trees0) * 100)}% of the wood stands`;
+  return t ? `<small>${t}</small>` : '';
+}
+function usesHtml(a, wait) {
+  if (!G.council) return `<div class="uses"><p class="note">What the land is for is settled at the council. The next one is in ${wait} ${wait === 1 ? 'day' : 'days'}.</p></div>`;
+  const s = S.season(G), m = S.maxFields(G, a), late = S.fieldsOf(G, a).some(f => f.sow > 0);
+  if (late && s && s < 3) return `<div class="uses"><p class="note">The seed is in the ground here. This land is settled until the harvest is over.</p></div>`;
+  return `<div class="uses">${S.CROPS[a.use] && m > 1 ? `<div class="fields"><span>How many fields</span><button class="step" id="f-m" data-f="-1" aria-label="Fewer fields" ${a.want > 1 ? '' : 'disabled'}>−</button><span class="n">${a.want} of ${m}</span><button class="step" id="f-p" data-f="1" aria-label="More fields" ${a.want < m ? '' : 'disabled'}>+</button></div>` : ''}` +
+    S.uses(G, a).map(u => { const no = u.no || (S.CROPS[u.id] && s ? 'Sown in spring only.' : ''); return `<button class="use" id="u-${u.id}" data-use="${u.id}" aria-pressed="${a.use === u.id}" ${no ? 'disabled' : ''}><strong>${u.title}</strong><span>${no || u.text}</span>${u.est && !no ? `<i><span>Wet: ${u.est.wet}</span><span>Fair: ${u.est.fair}</span><span>Dry: ${u.est.dry}</span></i>` : ''}</button>`; }).join('') + '</div>';
 }
 function refresh() { const f = document.activeElement && document.activeElement.id; ui(); if (f && $(f)) $(f).focus({ preventScroll: true }); }
 let shown = null;
@@ -136,35 +187,39 @@ function info() {
   if (b.work > 0) t = `<p>Being built. ${Math.ceil(b.work)} days of work left.</p>`;
   else if (h) t = `<p>${h.members} people. Wellbeing ${Math.round(h.w)}${h.w < 25 ? ', near breaking point' : ''}.</p>`;
   else if (b.kind === 'cottage') t = '<p>Empty.</p>';
-  else if (b.kind === 'hall') t = '<p>Your seat. Holds 400 grain and 100 wood.</p>';
-  else if (b.kind === 'granary') t = '<p>Holds 600 grain.</p>'; else if (b.kind === 'store') t = '<p>Holds 300 wood.</p>';
-  else t = `<p>${b.kind === 'farm' ? 'Up to 6 hands work the fields from here.' : 'Places for 2 hands.'}</p>`;
-  e.innerHTML = `<h3 class="px">${h ? 'The ' + h.name + ' family' : K.name}</h3>${t}` + (['hall', 'cottage', 'farm'].includes(b.kind) ? '' : `<button id="give">Give it up (saves ${K.timber / 2} timber)</button>`); e.hidden = false;
+  else if (b.kind === 'hall') t = '<p>Your seat. Holds 350 grain and 200 wood.</p>';
+  else if (b.kind === 'granary') t = '<p>Holds 500 grain.</p>'; else if (b.kind === 'store') t = '<p>Holds 250 wood.</p>';
+  else t = `<p>${{ farm: 'Ploughs, seed and hay are kept here.', byre: 'Cattle in here eat a third less hay.', smoke: 'Meat and fish keep more than three times as long.' }[b.kind] || 'Built by the people who work here.'}</p>`;
+  e.innerHTML = `<h3 class="px">${h ? 'The ' + h.name + ' family' : K.name}</h3>${t}`; e.hidden = false;
 }
 function sheet(html) { $('card').innerHTML = html; $('sheet').hidden = false; const b = $('card').querySelector('button'); b && b.focus(); }
 function title() {
-  setSpeed(0); const old = read(), go = old && !old.over && old.day > 0;
-  sheet(`<h1>First Winter</h1><p>Five families, one field, and a year to get ready. Winter comes in 36 days.</p><ul><li>Open a need, such as food or firewood, and choose how to meet it.</li><li>You never place anything. The villagers pick the spot, and every land grows a different village.</li><li>Hands are scarce. Everyone in the forest is missing from the field.</li><li>You can pause and give orders at any time.</li></ul><p style="color:var(--dim)">Turn the view with Q and E. Drag to move. Space pauses.</p><div class="row"><button class="go" data-act="${go ? 'continue' : 'begin'}">${go ? 'Continue your village' : 'Begin'}</button><button data-act="new">${go ? 'Start in a new land' : 'Try another land'}</button></div>`);
+  setSpeed(0); const old = read(), go = old && old.v === 2 && !old.over && old.day > 0;
+  sheet(`<h1>First Winter</h1><p>Five families, five cows, and a year to get ready. You are their lord. You do not build. You decide what the land is for, and what to risk.</p><ul><li>At each season's council, give every stretch of land a purpose. Low ground is rich but drowns in a wet year. High ground is poor but stands the rain.</li><li>Nobody knows the weather. The old folk guess, and the outlook shows what your plan would mean in each kind of year.</li><li>Everything pulls on something else. Cattle pull the plough and give milk, but need hay. A felled wood gives fuel now, and floods later.</li><li>There are never enough hands.</li></ul><p style="color:var(--dim)">Turn the view with Q and E. Drag to move. Space pauses.</p><div class="row"><button class="go" data-act="${go ? 'continue' : 'begin'}">${go ? 'Continue your village' : 'Hold the first council'}</button><button data-act="new">${go ? 'Start in a new land' : 'Try another land'}</button></div>`);
   if (go) start(old);
 }
 function result() {
-  const st = G.stats, y = G.day / 48 | 0, P = S.people(G); setSpeed(0);
+  const st = G.stats, y = G.day / 48 | 0, P = S.people(G), T0 = G.areas.reduce((q, a) => q + a.trees0, 0), T = G.areas.reduce((q, a) => q + Math.min(a.trees0, S.land(G, a).trees), 0), soil = G.fields.length ? G.fields.reduce((q, f) => q + f.fert, 0) / G.fields.length : 0; setSpeed(0);
   const head = G.over ? 'The hamlet is empty' : st.deaths || st.left ? 'Spring, at a price' : 'Everyone saw the spring';
-  const line = G.over ? 'The last hearth went cold. Another land may be kinder, or you may be wiser.' : st.deaths || st.left ? 'The snow is melting. Not all who came here are left to see it.' : 'The snow is melting and every family is still here.';
-  sheet(`<h1>${head}</h1><p>${line}</p><table><tr><td>People now</td><td>${P} (began with 20)</td></tr><tr><td>Died</td><td>${st.deaths}</td></tr><tr><td>Left</td><td>${st.left}</td></tr><tr><td>Grain harvested</td><td>${Math.round(st.harvest)}</td></tr><tr><td>Food spoiled</td><td>${Math.round(st.spoiled)}</td></tr><tr><td>Lowest wellbeing</td><td>${Math.round(st.low)}</td></tr><tr><td>Food and firewood left</td><td>${Math.round(S.foodSum(G))} and ${Math.round(G.firewood)}</td></tr></table><div class="row">${G.over ? '' : `<button class="go" data-act="on">Play year ${y + 1}</button>`}<button ${G.over ? 'class="go"' : ''} data-act="new">Start in a new land</button><button data-act="same">Try this land again</button></div>`);
+  const was = { wet: 'wet', fair: 'fair', dry: 'dry' }[G.lastSky] || 'hard';
+  sheet(`<h1>${head}</h1><p>${G.over ? 'The last hearth went cold. Another land may be kinder, or you may be wiser.' : `It was a ${was} year. This is what you carry into the next one.`}</p><table><tr><td>People</td><td>${P} (began with 20)</td></tr><tr><td>Died, or left</td><td>${st.deaths}, ${st.left}</td></tr><tr><td>Food and firewood in store</td><td>${num(S.foodSum(G))} and ${num(G.firewood)}</td></tr><tr><td>Cattle</td><td>${G.herd}</td></tr><tr><td>Strength of the soil</td><td>${num(soil)} of 100</td></tr><tr><td>Woods still standing</td><td>${num(T / T0 * 100)}%</td></tr><tr><td>Lowest wellbeing</td><td>${num(st.low)}</td></tr></table><div class="row">${G.over ? '' : `<button class="go" data-act="on">Hold the council of year ${y + 1}</button>`}<button ${G.over ? 'class="go"' : ''} data-act="new">Start in a new land</button><button data-act="same">Try this land again</button></div>`);
 }
-$('card').onclick = e => { const a = e.target.dataset.act; if (!a) return; if (a === 'new') { start(S.newGame(wordSeed())); } if (a === 'same') start(S.newGame(G.seed)); G.yearDone = 0; shown = G.log[G.log.length - 1]; $('sheet').hidden = true; setSpeed(a === 'continue' ? 0 : 1); save(); refresh(); };
-$('needs').onclick = e => { const n = e.target.closest('[data-need]'), g = e.target.closest('[data-go]'); if (n) { open = open === n.dataset.need ? '' : n.dataset.need; view.hint = null; refresh(); } else if (g) { ui.list.find(q => q.id === open).ways[g.dataset.go].go(); view.hint = null; news(); save(); refresh(); } };
-const hint = e => { const w = e.target.closest('.way'), n = w && ui.list.find(q => q.id === open), q = n && n.ways[w.dataset.way]; view.hint = q && q.at && !q.no ? q.at : null; };
-$('needs').onpointerover = hint; $('needs').addEventListener('focusin', hint); $('needs').onpointerleave = () => view.hint = null;
-$('jobs').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.job) S.setHands(G, b.dataset.job, G.hands[b.dataset.job] + +b.dataset.d); else G.sowGoal += +b.dataset.sow; save(); refresh(); };
-$('info').onclick = e => { if (e.target.id === 'give') { S.giveUp(G, view.sel); view.sel = 0; news(); save(); refresh(); } };
+function ask() { const M = S.matter(G); if (!M) return; if (speed) lastSpeed = speed; setSpeed(0); sheet(`<h1 style="font-size:32px">${M.title}</h1><p>${M.text}</p>${M.options.map((o, i) => `<button class="opt" data-ans="${i}"><strong>${o.label}</strong><span>${o.text}</span></button>`).join('')}`); }
+$('card').onclick = e => {
+  const o = e.target.closest('[data-ans]'); if (o) { S.answer(G, +o.dataset.ans); $('sheet').hidden = true; news(); save(); outlook(true); setSpeed(lastSpeed); refresh(); return; }
+  const a = e.target.dataset.act; if (!a) return; if (a === 'new') start(S.newGame(wordSeed())); if (a === 'same') start(S.newGame(G.seed)); G.yearDone = 0; shown = G.log[G.log.length - 1]; $('sheet').hidden = true; setSpeed(0); save(); tab('land'); refresh(); if (G.matter) ask(); };
+$('council').onclick = e => { if (e.target.id === 'c-elder') { S.elder(G); refresh(); save(); } if (e.target.id === 'c-go') { S.begin(G); open = 0; setSpeed(lastSpeed); refresh(); save(); } };
+$('p-land').onclick = e => { const b = e.target.closest('button'); if (!b) return; const x = b.dataset, a = G.areas.find(q => q.id === open);
+  if (x.open) open = open === +x.open ? 0 : +x.open; else if (x.h) S.setHands(G, x.h, G.hands[x.h] + +x.d); else if (x.use) S.setUse(G, a, x.use); else if (x.f) a.want += +x.f; save(); refresh(); };
+$('p-land').onpointerover = e => { const l = e.target.closest('.land'); view.area = l ? +l.dataset.area : open; }; $('p-land').onpointerleave = () => view.area = open;
+$('p-store').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 's-cow') S.slaughter(G); else if (b.id === 's-ration') G.ration = G.ration < 1 ? 1 : .75; else if (b.id === 's-heat') G.heat = G.heat < 1 ? 1 : .5; else if (b.dataset.build) ui.works[b.dataset.build].go(); view.hint = null; news(); save(); refresh(); };
+$('p-store').onpointerover = e => { const w = e.target.closest('[data-work]'), q = w && ui.works[w.dataset.work]; view.hint = q && q.at && !q.no ? q.at : null; }; $('p-store').onpointerleave = () => view.hint = null;
 for (const k of [0, 1, 2, 4]) $('s' + k).onclick = () => setSpeed(k);
-const tab = t => { for (const k of ['need', 'hand', 'news']) { $('p-' + k).hidden = k !== t; $('t-' + k).setAttribute('aria-selected', k === t); } view.hint = null; };
-$('tabs').onclick = e => { if (e.target.dataset.tab) tab(e.target.dataset.tab); }; tab('need');
+const tab = t => { for (const k of ['land', 'store', 'news']) { $('p-' + k).hidden = k !== t; $('t-' + k).setAttribute('aria-selected', k === t); } view.hint = null; };
+$('tabs').onclick = e => { if (e.target.dataset.tab) tab(e.target.dataset.tab); }; tab('land');
 const zoom = k => { view.zoom = Math.max(1, Math.min(4, view.zoom + k)); view.resize(); };
 $('tl').onclick = () => view.turn(-1); $('tr').onclick = () => view.turn(1); $('zi').onclick = () => zoom(1); $('zo').onclick = () => zoom(-1);
-let lastSpeed = 1, drag = null;
+let drag = null;
 addEventListener('keydown', e => { if (!$('sheet').hidden) return; const k = e.key.toLowerCase(), p = 60;
   if (k === ' ') { if (e.target.tagName === 'BUTTON') e.target.blur(); e.preventDefault(); if (speed) { lastSpeed = speed; setSpeed(0); } else setSpeed(lastSpeed); }
   else if (k === '1' || k === '2') setSpeed(+k); else if (k === '3' || k === '4') setSpeed(4); else if (k === 'q') view.turn(-1); else if (k === 'e') view.turn(1); else if (k === '+' || k === '=') zoom(1); else if (k === '-') zoom(-1);
@@ -172,15 +227,16 @@ addEventListener('keydown', e => { if (!$('sheet').hidden) return; const k = e.k
 const map = $('map');
 map.onpointerdown = e => { drag = { x: e.clientX, y: e.clientY, far: 0 }; map.setPointerCapture(e.pointerId); };
 map.onpointermove = e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.far += Math.abs(dx) + Math.abs(dy); view.pan(dx, dy); drag.x = e.clientX; drag.y = e.clientY; };
-map.onpointerup = e => { if (drag && drag.far < 6) { const r = map.getBoundingClientRect(); view.sel = view.pick(e.clientX - r.left, e.clientY - r.top); info(); } drag = null; };
+map.onpointerup = e => { if (drag && drag.far < 6) { const r = map.getBoundingClientRect(); view.sel = view.pick(e.clientX - r.left, e.clientY - r.top); if (!view.sel) { const t = view.ground(e.clientX - r.left, e.clientY - r.top), id = t < 0 ? 0 : G.area[t]; if (id) { open = id; tab('land'); refresh(); const l = document.querySelector('.land.on'); if (l) l.scrollIntoView({ block: 'nearest' }); } } info(); } drag = null; };
 map.onpointercancel = () => drag = null;
 let wheel = 0; map.addEventListener('wheel', e => { e.preventDefault(); wheel += e.deltaY; if (Math.abs(wheel) > 80) { zoom(wheel > 0 ? -1 : 1); wheel = 0; } }, { passive: false });
 new ResizeObserver(() => view.resize()).observe(map);
 
+function place() { const show = G.council || view.area; for (const e of $('tags').children) { const a = G.areas[e.dataset.tag - 1], [x, y] = view.at(a.x + .5, a.y + .5), vis = show && (G.council || a.id === view.area); e.style.display = vis ? '' : 'none'; if (vis) { e.style.left = x * view.zoom + 'px'; e.style.top = y * view.zoom + 'px'; e.style.borderColor = a.id === view.area ? 'var(--fire)' : ''; } } }
 function step(dt) {
-  if (speed && !G.over) { acc += dt * speed / 30; while (acc >= 1) { acc -= 1; S.day(G); news(); dirty = true; if (G.over || G.yearDone) { save(); result(); break; } save(); } }
+  if (speed && !G.over) { acc += dt * speed / 15; while (acc >= 1) { acc -= 1; S.day(G); news(); dirty = true; if (G.over || G.yearDone) { save(); result(); break; } save(); if (G.council || G.matter) { acc = 0; lastSpeed = speed || lastSpeed; setSpeed(0); $('side').scrollTop = 0; if (G.matter) ask(); break; } } }
   $('now').style.left = `calc(${((G.day % 48) + (speed || acc ? acc : 0)) / 48 * 100}% - 2px)`;
-  if (dirty) refresh(); view.draw(G, dt, speed);
+  if (dirty) refresh(); view.draw(G, dt, speed); place();
 }
 function loop(t) { const dt = Math.min(.1, (t - last) / 1000); last = t; step(dt); requestAnimationFrame(loop); }
 start(S.newGame('oak-214')); shown = G.log[G.log.length - 1]; ui(); title();
