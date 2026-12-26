@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!-- PROTOTYPE - NOT FOR PRODUCTION. Question: can a flat isometric map look like hills, valleys and mountains without hiding the town? -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Valley look test</title>
+<meta name="claude:search" content="An isometric pixel art look test for a medieval village game. Generate new British-looking lands with plains, river valleys, chalk downs, heath, moor and occasional fells, each with its own trees. Turn the camera in four steps, change season and grow a hamlet into a town. A city builder terrain and biome demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Jersey+15&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#141b17;--panel:#171c1c;--line:#39423f;--ink:#ece9dc;--dim:#a9ada3;--gold:#e3bd62}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:21px/1.15 "Jersey 15",ui-monospace,monospace;overflow:hidden}
+#map{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:none;cursor:grab}
+#shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(10,16,14,.5))}
+#panel{position:fixed;right:20px;top:20px;width:318px;background:var(--panel);box-shadow:0 0 22px 6px rgba(12,17,16,.75);padding:22px 18px 20px}
+#panel::before,#panel::after{content:"";position:absolute;left:-9px;right:-9px;height:11px;background:linear-gradient(#6a4f38,#4a3627 45%,#2b1f18);border:1px solid #1c1410}
+#panel::before{top:-5px}#panel::after{bottom:-5px}
+#gem{position:absolute;top:-5px;left:50%;width:12px;height:12px;background:var(--gold);border:2px solid #4a3627;transform:translateX(-50%) rotate(45deg);z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+h1{font:400 34px/1 "Jacquard 24",serif;margin:0}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:9px 0 11px}
+legend{float:left;width:100%;color:var(--dim);margin-bottom:6px}
+.row{clear:both;display:flex;gap:5px}
+button{flex:1;font:inherit;font-size:20px;color:var(--ink);background:#1f2526;border:1px solid var(--line);min-height:44px;padding:4px 2px;cursor:pointer}
+button:hover{border-color:var(--dim)}button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#26282a}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#fold{flex:none;width:64px}
+#place{position:fixed;left:20px;bottom:20px;background:var(--panel);border-top:4px solid #4a3627;padding:9px 14px;max-width:calc(100% - 40px)}
+#place b{font-weight:400;color:var(--gold)}
+#busy{position:fixed;left:20px;top:20px;background:var(--panel);padding:8px 14px}[hidden]{display:none!important}
+@media(max-width:640px){#panel{left:12px;right:12px;width:auto;top:auto;bottom:14px;padding:16px 12px 12px}#place{bottom:auto;top:12px;left:12px}#busy{top:auto;bottom:50%}h1{font-size:28px}header{margin-bottom:6px}fieldset{padding:6px 0 7px}legend{margin-bottom:3px}}
+</style>
+</head>
+<body>
+<canvas id="map" aria-label="An isometric valley with a village, river, fields, woods and mountains"></canvas>
+<div id="shade"></div>
+<div id="busy" role="status">Painting the valley</div>
+<div id="place">Point at the land to see where each stretch begins and ends.</div>
+<section id="panel" aria-label="Look settings">
+  <i id="gem"></i>
+  <header><h1>The land</h1><button id="fold" aria-expanded="true" aria-controls="body">Hide</button></header>
+  <div id="body">
+    <fieldset><legend>Turn the camera</legend><div class="row"><button id="left">Left</button><button id="right">Right</button><button id="zoom">Zoom</button></div></fieldset>
+    <button id="new" style="width:100%;margin-bottom:12px">Generate a new land</button>
+    <fieldset data-key="strength"><legend>Hills and mountains</legend><div class="row"><button data-v="0">Flat</button><button data-v="1">Gentle</button><button data-v="1.5">Bold</button></div></fieldset>
+    <fieldset data-key="stage"><legend>Settlement</legend><div class="row"><button data-v="0">Hamlet</button><button data-v="1">Village</button><button data-v="2">Town</button></div></fieldset>
+    <fieldset data-key="season"><legend>Season</legend><div class="row"><button data-v="0">Spring</button><button data-v="1">Summer</button><button data-v="2">Autumn</button><button data-v="3">Winter</button></div></fieldset>
+    <button id="land" aria-pressed="false" style="width:100%">Show land you can build on</button>
+  </div>
+</section>
+<script src="land.js"></script>
+<script src="sprites.js"></script>
+<script src="scene.js"></script>
+<script>
+{
+const L = window.Land, S = window.Scene, $ = id => document.getElementById(id), cv = $('map'), g = cv.getContext('2d');
+const state = { seed: 3, view: 2, season: 1, strength: 1, stage: 1, x: 48, y: 48, zoom: .5, land: false, home: 0 };
+try { const s = JSON.parse(localStorage.getItem('british-land') || '{}'); for (const k in s) if (k in state && typeof s[k] === typeof state[k]) state[k] = s[k]; } catch {}
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, zooms = [.25, .5, 1, 2];
+let made = 0, gr = null, area = -1, t = 0, last = 0, job = 0;
+function hint() {
+  if (state.land) gr.hint = S.overlay(gr, (x, y) => L.buildable(x, y), 'rgba(243,226,150,.55)', null);
+  else if (area >= 0) gr.hint = S.overlay(gr, (x, y) => L.areaAt(x, y) === area, null, '#f0dc9a');
+  else gr.hint = null;
+}
+function change() {
+  buttons(); $('busy').hidden = false; const id = ++job; try { localStorage.setItem('british-land', JSON.stringify(state)); } catch {}
+  setTimeout(() => { if (id !== job) return;
+    if (!made) { made = L.use(state.seed); S.prepare(); area = -1; if (state.home !== made) { state.home = made; [state.x, state.y] = L.site; } }
+    gr = S.paint({ view: state.view, season: state.season, strength: state.strength, stage: state.stage }); hint(); $('busy').hidden = true; frame(t);
+  }, 30);
+}
+function buttons() { for (const f of document.querySelectorAll('[data-key]')) for (const b of f.querySelectorAll('button')) b.setAttribute('aria-pressed', +b.dataset.v === state[f.dataset.key]); $('land').setAttribute('aria-pressed', state.land); }
+function corner() { const [px, py] = S.place(gr, state.x, state.y); return [Math.round(px - cv.width / 2), Math.round(py - cv.height / 2)]; }
+function frame(now) {
+  const w = Math.ceil(innerWidth / state.zoom), h = Math.ceil(innerHeight / state.zoom); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  cv.style.imageRendering = state.zoom < 1 ? 'auto' : 'pixelated'; if (!gr) return; const [x0, y0] = corner(); g.fillStyle = '#141b17'; g.fillRect(0, 0, w, h); missing = S.draw(g, gr, now, x0, y0, w, h, still);
+}
+let missing = [], cost = 0;
+function loop(ms) { // pieces still missing are painted first, from the middle of the picture outwards
+  if (missing.length && gr) { S.fillPieces(gr, missing, 45); frame(t); }
+  else if (!still && ms - last > Math.max(60, cost * 3)) { t += Math.min(.2, (ms - last) / 1000); last = ms; const a = performance.now(); frame(t); cost = performance.now() - a; }
+  requestAnimationFrame(loop);
+}
+const turn = k => { state.view = (state.view + k + 4) % 4; change(); };
+$('left').onclick = () => turn(1); $('right').onclick = () => turn(3);
+$('zoom').onclick = () => { state.zoom = zooms[(zooms.indexOf(state.zoom) + 1) % 4]; frame(t); };
+$('land').onclick = () => { state.land = !state.land; buttons(); hint(); $('place').textContent = state.land ? 'Pale dots mark dry, gentle ground. Everything else is water, steep or high.' : 'Point at the land to see where each stretch begins and ends.'; };
+$('fold').onclick = () => { const open = $('body').hidden; $('body').hidden = !open; $('fold').textContent = open ? 'Hide' : 'Show'; $('fold').setAttribute('aria-expanded', open); };
+if (innerWidth < 640) $('fold').onclick(); // on a phone the picture comes first
+$('new').onclick = () => { made = 0; state.seed = state.seed % 1000 + 1; change(); };
+for (const f of document.querySelectorAll('[data-key]')) f.onclick = e => { const b = e.target.closest('button'); if (b) { state[f.dataset.key] = +b.dataset.v; change(); } };
+function point(e) {
+  if (!gr || state.land) return; const [x0, y0] = corner(), p = S.pick(gr, e.clientX / state.zoom + x0, e.clientY / state.zoom + y0); if (!p) return;
+  const a = L.areaAt(p[0], p[1]), b = document.createElement('b'), q = L.BIOMES[L.biome[L.at(p[0], p[1])]]; if (!L.areas[a]) return; b.textContent = L.areas[a].name; $('place').replaceChildren(b, ` ${q.name}. ${q.text}`); if (a !== area) { area = a; hint(); }
+}
+let drag = null, wait = 0;
+cv.onpointerdown = e => { drag = { x: e.clientX, y: e.clientY, far: 0 }; cv.setPointerCapture(e.pointerId); };
+cv.onpointermove = e => {
+  if (!drag) { if (e.pointerType === 'mouse' && e.timeStamp - wait > 90) { wait = e.timeStamp; point(e); } return; }
+  const dx = (e.clientX - drag.x) / state.zoom, dy = (e.clientY - drag.y) / state.zoom; drag.far += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY;
+  const [u, v] = L.toView(state.view, state.x, state.y), a = dx / 32, b = dy / 16, m = q => Math.max(4, Math.min(L.N - 4, q)), [x, y] = L.toWorld(state.view, m(u - (a + b) / 2), m(v - (b - a) / 2)); state.x = x; state.y = y; frame(t);
+};
+cv.onpointerup = e => { if (drag && drag.far < 6) point(e); drag = null; }; cv.onpointercancel = () => { drag = null; };
+addEventListener('keydown', e => { if (e.key === 'q') turn(1); if (e.key === 'e') turn(3); });
+addEventListener('resize', () => frame(t));
+window.look = { state, change, frame, get ground() { return gr; }, get busy() { return !gr || missing.length > 0 || !$('busy').hidden; }, reseed(s) { made = 0; state.seed = s; } };
+change(); requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
