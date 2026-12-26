@@ -26,8 +26,26 @@ const RAMPS = {
 const LEAF = {
   oak: [ramp('26391f 354d28 48642f 5f7b3a 789248 92a95a afc074'), ramp('1e2e20 2a3f27 38522e 496537 5d7841 748c4d 8ea160'), ramp('3c2620 5a3324 7a452a 975c31 af773d c4954f d6b36c'), null],
   birch: [ramp('3a5129 4c6a31 648438 7f9f47 9db85c bccf79 d8e29d'), ramp('28372a 374a34 4a5f40 5f754d 768b5c 8f9f70 a9b68a'), ramp('50401f 6d5626 8c6f2e a68a3b bca34c cfba66 e0d088'), null],
-  pine: [ramp('18291f 213828 2c4a32 3c5e3d 50734a 698a5a 87a276'), ramp('16261f 1e3427 294431 38563b 4b6a47 628056 7e9870'), ramp('172c28 1f3b2f 2a4c37 385f40 4c734b 648759 819c6d'), ramp('1c3338 254341 32554b 446856 5c7d66 7a947b 9caf97')],
+  pine: ['22362c 304a39 415f48 56765a 6e8d6e 89a386 a5b8a0', '1c2e27 283f33 375442 4b6a53 628067 7c967e 97ab97', '1f2f27 2c4133 3d5642 526c53 6a8267 85987f a0ad98', '22363a 304a48 415e58 57756b 6f8c80 8aa297 a5b7ad'].map(ramp),
 };
+
+// How each native tree is built: canopy width, height and middle, size of leaf clumps, trunk, winter shape.
+const TREES = {
+  oak: { wide: 15, high: 8.5, mid: 34, clump: [4.4, 3], bark: 'timber' },
+  beech: { wide: 12, high: 13, mid: 37, clump: [6, 3.2], bark: 'stone' },
+  birch: { wide: 8, high: 15, mid: 33, clump: [4, 2.6], bark: 'cloth' },
+  willow: { wide: 13, high: 9, mid: 29, clump: [4.6, 3], bark: 'timber', droop: 1 },
+  alder: { wide: 7, high: 15, mid: 30, clump: [4, 2.4], bark: 'timber' },
+  hawthorn: { wide: 8, high: 4.5, mid: 19, clump: [3.4, 2], bark: 'timber', small: 1 },
+  pine: { wide: 11.5, high: 5.5, mid: 46, clump: [3.4, 2.4], bark: 'pinebark', green: 1 }, // Scots pine: tall bare trunk, flat top
+};
+Object.assign(LEAF, {
+  beech: [ramp('2b4422 3d5c2b 537636 6d9145 8baa5a a9c176 c6d697'), ramp('1f3325 2c462d 3b5a35 4e6f3f 658649 7f9c58 9ab26c'), ramp('40271f 5b3724 77492b 936036 aa7a46 c0965c d4b17a'), null],
+  willow: [ramp('39503c 50694a 6a835a 859d6c 9fb481 b8c999 d2dcb4'), ramp('34453a 4a5f48 627a57 7c936a 97aa80 b1bf99 cad3b5'), ramp('4c4524 675d2e 84783b a1934b b9ab60 cdc07c dfd49c'), null],
+  alder: [ramp('1e3324 2a4730 395c39 4d7345 658953 7f9f66 9ab37e'), ramp('1a2b22 253c2b 334f35 446340 58784d 708c5e 8aa074'), ramp('27301f 38432a 4c5835 636d42 7b8252 939766 abac7e'), null],
+  hawthorn: [ramp('2f4427 425b31 5a763f 77904f a3b184 cfd3b8 f0ecdc'), ramp('26361f 364b29 4a6234 607a41 799151 93a666 aebb80'), ramp('43261d 603422 7c4a2a 936234 a97d45 bf995d d3b57b'), null],
+});
+Object.assign(RAMPS, { pinebark: ramp('3b2419 57341f 754729 925d37 ab7649 c19162 d5ae83') });
 
 const FALL = [LEAF.oak[2], LEAF.oak[1], ramp('41301f 5c4524 7c602c 997b38 b49648 cbaf5e dfc77d'), ramp('30311f 47482a 606036 7b7842 97904f b0a762 c9bf7e'), ramp('3a2220 562c25 733a2b 8f4d34 a86541 bd8055 d09f72')];
 
@@ -189,35 +207,33 @@ function tree(kind, look, season) {
   const w = 52, h = 72, cx = 26, foot = 66, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
   const g = cv.getContext('2d'), im = g.createImageData(w, h), rnd = i => hash(look * 31 + i, kind.length, 17), col = new Array(w * h);
   const set = (x, y, c) => { x |= 0; y |= 0; if (x >= 0 && y >= 0 && x < w && y < h) col[y * w + x] = c; };
-  const bark = kind === 'birch' ? RAMPS.cloth : RAMPS.timber, size = .84 + rnd(1) * .26, colours = kind === 'oak' && season === 2 ? FALL[look % 5] : LEAF[kind][season], snow = season === 3;
-  if (kind === 'pine') {
-    const top = foot - 54 * size | 0; for (let y = foot - 7; y <= foot; y++) for (let x = -2; x < 2; x++) set(cx + x, y, bark[x < 0 ? 3 : 1]);
-    for (let y = top; y < foot - 5; y++) { const f = (y - top) / (foot - 5 - top), tier = f * 6 % 1, half = 1 + f * 13.5 * size * (.62 + .42 * tier); for (let x = -Math.ceil(half); x <= half; x++) { const edge = half + (hash(x + 40, y, look) - .5) * 3; if (Math.abs(x) > edge) continue; let t = 3.4 - x / half * 1.7 - (tier < .2 ? 1.6 : 0) + (tier > .75 ? .7 : 0) + (hash((x + 40) / 2, y / 2, look + 5) - .5) * 1.8; if (x > half - 1.5) t -= 1; const white = snow && tier > .45 && tier < .98 && hash((x + 40) / 3, y / 2, look + 9) > .34 + x / half * .25; set(cx + x, y, white ? RAMPS.snow[clamp(Math.round(t + 1.6), 2, 6)] : colours[clamp(Math.round(t), 0, 6)]); } }
-  } else if (snow) {
-    const limb = (x, y, a, len, wd, i) => { for (let k = 0; k < len; k++) { x += Math.cos(a); y -= Math.sin(a); for (let j = 0; j < wd; j++) set(x + j - wd / 2 + .5, y, bark[clamp(3 - j * 2 + (wd < 2 ? 0 : 1), 1, 5)]); if (wd <= 1 && k % 3 === 0 && Math.abs(Math.cos(a)) > .4) set(x, y - 1, RAMPS.snow[5]); } if (len < 5) return; const n = wd > 2 ? 4 : 3; for (let k = 0; k < n; k++) limb(x, y, a + (k - (n - 1) / 2) * .55 + (rnd(i * 5 + k + 20) - .5) * .5, len * (.62 + rnd(i + k) * .2), Math.max(1, wd - 1), i * 3 + k + 1); };
-    limb(cx, foot, 1.57 + (rnd(3) - .5) * .2, 17 * size, 3, 1);
+  const T = TREES[kind], bark = RAMPS[T.bark], size = .84 + rnd(1) * .26, bare = season === 3 && !T.green, colours = kind === 'oak' && season === 2 ? FALL[look % 5] : kind === 'beech' && season === 2 && look > 2 ? FALL[look - 1] : LEAF[kind][season];
+  if (bare) {
+    const limb = (x, y, a, len, wd, i) => { for (let k = 0; k < len; k++) { x += Math.cos(a); y -= Math.sin(a); for (let j = 0; j < wd; j++) set(x + j - wd / 2 + .5, y, bark[clamp(3 - j * 2 + (wd < 2 ? 0 : 1), 1, 5)]); if (wd <= 1 && k % 3 === 0 && Math.abs(Math.cos(a)) > .4) set(x, y - 1, RAMPS.snow[5]); } if (len < 5) return; const n = wd > 2 ? 4 : 3, open = T.wide > T.high ? .55 : .36; for (let k = 0; k < n; k++) limb(x, y, a + (k - (n - 1) / 2) * open + (rnd(i * 5 + k + 20) - .5) * .5, len * (.62 + rnd(i + k) * .2), Math.max(1, wd - 1), i * 3 + k + 1); };
+    limb(cx, foot, 1.57 + (rnd(3) - .5) * .2, (T.small ? 8 : 17) * size, T.small ? 2 : 3, 1);
   } else {
-    for (let y = foot - 24; y <= foot; y++) for (let x = -2; x < 2 + (y > foot - 2); x++) set(cx + x, y, bark[clamp((x < 0 ? 4 : 2) - (kind === 'birch' && hash(x, y / 2, 3) > .8 ? 4 : 0) - (y < foot - 15 ? 1 : 0), 0, 6)]);
-    const wide = kind === 'birch' ? 8 : 15, high = kind === 'birch' ? 15 : 8.5, my = foot - (kind === 'birch' ? 33 : 34) * size, balls = [[cx, my, 8 * size, 0]];
-    for (let i = 0; i < 17; i++) { const a = rnd(i * 3 + 5) * 6.283, d = .3 + rnd(i * 3 + 6) * .7; balls.push([cx + Math.cos(a) * d * wide * size, my + Math.sin(a) * d * high * size, (4.4 + rnd(i * 3 + 7) * 3) * size, -Math.sin(a) * 2 + rnd(i * 3 + 8) * 7]); }
-    for (let y = 0; y < foot - 8; y++) for (let x = 0; x < w; x++) {
-      let best = -1e9, n = null; for (const [bx, by, r, bz] of balls) { const dx = (x + .5 - bx) / r, dy = (y + .5 - by) / r * 1.45, d2 = dx * dx + dy * dy + (hash(x / 2, y / 2, look + 2) - .5) * .34; if (d2 > 1) continue; const z = Math.sqrt(1 - Math.max(0, d2)), dep = bz + z * r; if (dep > best) { best = dep; n = [dx, dy, z]; } }
-      if (!n) continue; const lit = -n[0] * .55 - n[1] * .62 + n[2] * .45, whole = -(x - cx) / 40 - (y - my) / 26;
-      set(x, y, colours[clamp(Math.round(2.3 + lit * 2.1 + whole * 1.2 + (hash(x / 2, y / 2, look + 7) - .5) * 1.5), 0, 6)]);
+    const my = foot - T.mid * size, lean = kind === 'hawthorn' ? 4 : 0, balls = [[cx + lean, my, T.clump[0] * 1.7 * size, 0]];
+    for (let y = Math.ceil(my); y <= foot; y++) for (let x = -2; x < (T.small || kind === 'birch' ? 1 : 2) + (y > foot - 2); x++) set(cx + x + lean * (foot - y) / (foot - my), y, bark[clamp((x < 0 ? 4 : 2) - (kind === 'birch' && hash(x, y / 2, 3) > .8 ? 4 : 0) - (y < my + 9 * size ? 1 : 0), 0, 6)]);
+    for (let i = 0; i < 17; i++) { const a = rnd(i * 3 + 5) * 6.283, d = .3 + rnd(i * 3 + 6) * .7; balls.push([cx + lean + Math.cos(a) * d * T.wide * size, my + Math.sin(a) * d * T.high * size, (T.clump[0] + rnd(i * 3 + 7) * T.clump[1]) * size, -Math.sin(a) * 2 + rnd(i * 3 + 8) * 7]); }
+    for (let y = 0; y < foot - 5; y++) for (let x = 0; x < w; x++) {
+      const yy = T.droop && y > my ? my + (y - my) * (.52 + hash(x, look, 3) * .3) : y;                       // willow leaves hang in strands
+      let best = -1e9, n = null; for (const [bx, by, r, bz] of balls) { const dx = (x + .5 - bx) / r, dy = (yy + .5 - by) / r * 1.45, d2 = dx * dx + dy * dy + (hash(x / 2, y / 2, look + 2) - .5) * .34; if (d2 > 1) continue; const z = Math.sqrt(1 - Math.max(0, d2)), dep = bz + z * r; if (dep > best) { best = dep; n = [dx, dy, z]; } }
+      if (!n) continue; const lit = -n[0] * .55 - n[1] * .62 + n[2] * .45, whole = -(x - cx) / 40 - (y - my) / 26, strand = T.droop && y > my ? (hash(x, look, 4) - .5) * 2 : 0, t = 2.3 + lit * 2.1 + whole * 1.2 + strand + (hash(x / 2, y / 2, look + 7) - .5) * 1.5;
+      set(x, y, season === 3 && t > 2.9 ? RAMPS.snow[clamp(Math.round(t + 1), 3, 6)] : colours[clamp(Math.round(t), 0, 6)]);
     }
   }
-  const o = im.data; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let c = col[y * w + x]; if (!c) continue; const k = (y * w + x) * 4; if (!(snow && kind !== 'pine') && y < foot - 7 && (!col[(y + 1) * w + x] || !col[y * w + x + 1])) c = colours[0]; o[k] = c[0]; o[k + 1] = c[1]; o[k + 2] = c[2]; o[k + 3] = 255; }
+  const o = im.data; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let c = col[y * w + x]; if (!c) continue; const k = (y * w + x) * 4; if (!bare && y < foot - 7 && (!col[(y + 1) * w + x] || !col[y * w + x + 1])) c = colours[0]; o[k] = c[0]; o[k + 1] = c[1]; o[k + 2] = c[2]; o[k + 3] = 255; }
   g.putImageData(im, 0, 0);
-  return treeCache[key] = { cv, w, h, ax: cx, ay: foot, r: (kind === 'pine' ? 12 : snow ? 9 : kind === 'birch' ? 11 : 16) * size };
+  return treeCache[key] = { cv, w, h, ax: cx, ay: foot, r: (bare ? 9 : T.wide + 3) * size };
 }
 
 const bushCache = {};
-function bush(look, season) { // also used in rows as hedges
-  const key = look + ',' + season; if (bushCache[key]) return bushCache[key];
-  const w = 26, h = 18, cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'), c = season === 3 ? null : season === 2 ? FALL[look % 5] : LEAF.oak[season], rnd = i => hash(look * 17 + i, 5, 23);
+function bush(look, season, kind = 'bush') { // also used in rows as hedges
+  const key = look + ',' + season + kind; if (bushCache[key]) return bushCache[key];
+  const w = 26, h = 18, cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d'), c = kind === 'gorse' ? LEAF.alder[season === 3 ? 2 : 1] : season === 3 ? null : season === 2 ? FALL[look % 5] : LEAF.oak[season], rnd = i => hash(look * 17 + i, 5, 23);
   const balls = Array.from({ length: 7 }, (_, i) => [13 + (rnd(i) - .5) * 15, 10.5 + (rnd(i + 9) - .5) * 5, 3.2 + rnd(i + 18) * 2.2]);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let n = null, b = -9; for (const [bx, by, r] of balls) { const dx = (x + .5 - bx) / r, dy = (y + .5 - by) / r * 1.2, d = dx * dx + dy * dy + (hash(x, y, look) - .5) * .5; if (d < 1 && by + r * (1 - d) > b) { b = by + r * (1 - d); n = [dx, dy]; } } if (!n) continue;
-    if (!c) { const v = hash(x, y, look + 3); if (v > .62) continue; g.fillStyle = `rgb(${v < .16 && y < 12 ? RAMPS.snow[5] : RAMPS.timber[1 + (v * 6 | 0) % 3]})`; } else g.fillStyle = `rgb(${c[clamp(Math.round(2.3 - n[0] * 1.4 - n[1] * 1.7 + (hash(x, y, look + 4) - .5) * 1.8), 0, 6)]})`; g.fillRect(x, y, 1, 1); }
+    if (!c) { const v = hash(x, y, look + 3); if (v > .62) continue; g.fillStyle = `rgb(${v < .16 && y < 12 ? RAMPS.snow[5] : RAMPS.timber[1 + (v * 6 | 0) % 3]})`; } else g.fillStyle = kind === 'gorse' && season === 3 && y < 10 ? '#e2e9f2' : kind === 'gorse' && season < 2 && hash(x, y, look + 6) > .62 ? (n[1] < 0 ? '#e0bd4a' : '#b8922f') : `rgb(${c[clamp(Math.round(2.3 - n[0] * 1.4 - n[1] * 1.7 + (hash(x, y, look + 4) - .5) * 1.8), 0, 6)]})`; g.fillRect(x, y, 1, 1); }
   return bushCache[key] = { cv, w, h, ax: 13, ay: 15, r: 9 };
 }
 
