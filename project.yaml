@@ -7,6 +7,11 @@ framework:
   version: 1.3.0
   last_upgraded: 2026-11-09
 
+# standard: this game has many systems that affect each other, so each system needs
+# a design document with rules, formulas and acceptance criteria before code.
+modes:
+  rigor: standard
+
 # NOTE: this template ships with no `modes:` block, and the six knobs below must
 # never be added to one.
 #

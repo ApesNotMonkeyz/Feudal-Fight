@@ -71,6 +71,13 @@ Loaded automatically when a task matches, or typed as `/name`. Sources and licen
 | `verification-before-completion` | Before saying something is done, fixed or passing |
 | `receiving-code-review` | Acting on review comments: verify each one before changing code |
 
+## Project skills (2, made for this game)
+
+| Skill | When to use |
+|---|---|
+| `add-game-content` | Adding or changing one building, good, crop, unit or event, from design row to tests |
+| `four-view-sprite` | Making or checking art that stands in the world, for all four camera views |
+
 ## Workflow skills (75, Claude Code Game Studios)
 
 † = you must type it; Claude cannot start it. `/help`, `/settings` and `/changelog` are old

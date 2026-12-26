@@ -146,6 +146,35 @@ Who owns each responsibility, how agents collaborate, and the workflows:
 
 @.claude/docs/coding-standards.md
 
+## This Game: Feudal Fight
+
+A 2D pixel, isometric mix of town builder and grand strategy in feudal Europe-like lands. Read
+these before any design, code or art decision:
+
+| Question | Document |
+|---|---|
+| What are we making, and in what order? | `design/gdd/game-concept.md` |
+| Which option fits the game? | `design/gdd/game-pillars.md` |
+| Which systems exist, and are they approved? | `design/gdd/systems-index.md` |
+| How should it look? | `design/art/art-bible.md` |
+| How is the code divided? | `docs/architecture/adr-0001-simulation-separate-from-view.md`, `adr-0002-four-way-isometric-view.md` |
+
+**Rules that always apply** (details load from `.claude/rules/simulation-code.md` and
+`four-view-art.md`; read them yourself before creating the first file in a folder):
+
+1. **Same rules for every realm.** No code, data or shortcut that only the player or only a rival gets.
+2. **The simulation knows nothing about the screen.** Rules in `src/simulation/`, rival lords in
+   `src/ai/`, drawing in `src/view/`, interface in `src/ui/`.
+3. **Nothing from nothing.** Every good, coin and soldier has a source in the world.
+4. **The world never turns, only the picture.** Four views, four real drawings per building.
+5. **Numbers live in design documents and `assets/data/`,** never in code, and the two agree.
+6. **The player never places anything.** They choose a need and a way to meet it; the village chooses
+   the site, differently in each world (`design/gdd/settlement-growth.md`).
+7. **Finish a milestone before starting the next.** Ideas for later go in the systems index.
+
+**Project skills:** `add-game-content` for any new building, good, crop, unit or event;
+`four-view-sprite` for any art that stands in the world.
+
 ## Context Management
 
 Read `.claude/docs/context-management.md` on demand — it is a reference, not

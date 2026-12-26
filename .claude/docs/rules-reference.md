@@ -42,6 +42,8 @@ each rule's own globs list the case variants (`{AI,Ai,ai}`).
 | `gameplay-code.md` | `src/gameplay/**` · `Assets/**/Gameplay/**/*.cs` · `Source/**/Gameplay/**/*.{h,cpp}` | Data-driven values, delta time, no UI references |
 | `engine-code.md` | `src/core/**` · `Assets/**/Core/**/*.cs` · `Source/**/Core/**/*.{h,cpp}` | Zero allocs in hot paths, thread safety, API stability |
 | `ai-code.md` | `src/ai/**` · `Assets/**/AI/**/*.cs` · `Source/**/AI/**/*.{h,cpp}` | Performance budgets, debuggability, data-driven params |
+| `simulation-code.md` | `src/simulation/**`, `src/ai/**`, `tests/unit/simulation/**` | Feudal Fight, Godot only: same rules for every realm, no nodes, fixed tick, stored randomness, whole-number goods (ADR-0001) |
+| `four-view-art.md` | `src/view/**`, `assets/art/**` | Feudal Fight, Godot only: one view mapping, four real drawings, shared palette (ADR-0002) |
 | `network-code.md` | `src/networking/**` · `Assets/**/Network(ing)/**/*.cs` · `Source/**/Network(ing)/**/*.{h,cpp}` | Server-authoritative, versioned messages, security |
 | `ui-code.md` | `src/ui/**` · `Assets/**/UI/**/*.cs` · `Source/**/UI/**/*.{h,cpp}` | No game state ownership, localization-ready, accessibility |
 | `design-docs.md` | `design/gdd/**` | Required sections per `modes.workflow` (8 at `full`, 5 at `standard`), formula format, edge cases |
