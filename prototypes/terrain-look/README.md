@@ -29,11 +29,11 @@ The proposed rules it demonstrates are in `design/art/terrain-and-style.md`.
 
 | Check | Result over the 33 lands |
 |---|---|
-| Trees outside their biome or in water | 0 of 176,111 |
+| Trees outside their biome or in water | 0 of 177,230 |
 | River stretches that run uphill | 0 |
-| Mountain ground (height over 80) | 0 to 10.8 % of a land, 2.1 % on average |
+| Mountain ground (height over 80) | 0 to 10.8 % of a land, 2.4 % on average, none in 5 lands |
 | Buildable points hidden behind land, worst view | At most 5 of about 30,000 |
-| Home and field points hidden, worst view | 1 of 47,617, in one land |
+| Home and field points hidden, worst view | 1 of 47,245, in one land |
 
 Trees and houses can still cover what is behind them. The biome check compares where trees stand
 with the rules in `design/art/terrain-and-style.md`; it does not prove those rules are right.
